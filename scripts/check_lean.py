@@ -34,8 +34,7 @@ def check():
         "AuthorityIsolated", "Claims", "Cut", "DomainLoss", "Oracle",
         "Provenance", "Renewal", "Worker",
     )}
-    papers = {f"papers/{name}.lean" for name in Path("papers/modules.txt").read_text().split()}
-    require(sources == set(MODULES) | manuscript | papers, "Review any change to the set of Lean sources")
+    require(sources == set(MODULES) | manuscript, "Review any change to the set of Lean sources")
     declarations = []
     for file, module in MODULES.items():
         source = Path(file).read_text(encoding="utf-8")

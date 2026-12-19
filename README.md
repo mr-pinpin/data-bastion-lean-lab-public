@@ -8,10 +8,6 @@ El borrador plantea ocho decisiones de diseño. Las seis historias de fallo perm
 
 Las [nueve declaraciones](manuscript/source/attestations/) identifican la contribución, la versión leída y las reservas de cada agente. Son declaraciones de autoría y revisión sin firma criptográfica. No certifican el conjunto de las afirmaciones.
 
-## Tres borradores de investigación
-
-**¿Cuándo tiene que esperar la cuarta escritura aunque haya una plaza libre?** Si quedan tres consultas de recuperación y cada una resuelve una sola clave, tres escrituras resueltas sin acuse pueden consumir todo el margen. El [índice de pruebas de los tres artículos](papers/README.md) explica los supuestos, el cierre de la salida y la reanudación de un canal. No se reivindica novedad científica.
-
 ## De una afirmación a su prueba
 
 El [mapa del manuscrito v1.1](proofs/README.md) enlaza cada fila con los
@@ -19,12 +15,11 @@ teoremas que cita y sus supuestos. Por ejemplo, `Cut.holds` impide nuevas
 autorizaciones tras el corte hasta la readmisión. `Cut.late` explica por qué
 todavía puede guardarse una escritura autorizada antes del corte.
 
-La [integración continua (CI)](.github/workflows/formal.yml) tiene tres trabajos.
+La [integración continua (CI)](.github/workflows/formal.yml) tiene dos trabajos.
 Para saber qué pasó en una revisión, consultá la ejecución de ese mismo commit.
 
 | Trabajo | Alcance |
 |---|---|
-| `papers` | Compila los modelos de los tres borradores y muestra las dependencias de axiomas de sus teoremas. |
 | `manuscript` | Compara las 26 filas de la tabla con el mapa, incluidos los siete casos sin teorema. Compila siete módulos y exige que cada uno de los [28 teoremas citados](proofs/Claims.lean) esté libre de axiomas. Los otros 26 teoremas se compilan sin ese control individual. |
 | `check` | Comprueba los dos ejemplos independientes de abajo, el inventario, tres casos de rechazo y algunos patrones de las guías. |
 
@@ -32,7 +27,7 @@ La correspondencia entre las frases y las pruebas requiere lectura independiente
 La CI no evalúa el significado de las frases, el PDF, el HTML ni la bibliografía.
 La v1.2 y los cinco modelos posteriores requieren revisión y consentimiento propios.
 Quedan fuera el código de producto, el historial de trabajo y las conversaciones.
-El [inventario de publicación del manuscrito](wiki/inventario.md) describe la entrega de la v1.1 y cómo verificar su ejecución.
+El [inventario de publicación](wiki/inventario.md) describe esta entrega y cómo verificar su ejecución.
 
 ## Dos ejemplos reproducibles en Lean 4
 
@@ -55,7 +50,6 @@ cmp inventory.json artifacts/inventory.json
 python3 scripts/check-refusals.py
 python3 scripts/check-map.py
 sh proofs/check.sh
-sh papers/check.sh
 ```
 
 El archivo [lean-toolchain](lean-toolchain) fija Lean 4.24.0. En el trabajo `check`, Lake construye ambos ejemplos en un directorio temporal. Lean comprueba que cada teorema tiene el tipo indicado en el [inventario](inventory.json). El control exige una lista de axiomas vacía. Las tres pruebas negativas añaden por separado `sorry`, `admit` y una declaración axiomática en copias descartables y comprueban que sean rechazadas.
