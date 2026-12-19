@@ -1,0 +1,40 @@
+\section{Qué debe quedar impedido y qué podría terminar}
+\label{sec:garantias}
+
+\subsection{Seguridad incluso si el trabajo se detiene}
+
+\textbf{Corte.} En cualquier secuencia finita que parte de un nodo excluido
+y carece de readmisión, ese nodo sigue excluido. No hay paso que le autorice
+otra escritura ni le entregue un recibo. Se demuestra recorriendo los pasos
+posibles. Guardar lo autorizado antes conserva la exclusión.
+
+\textbf{A lo sumo un efecto.} Para la misma clave, cada paso de guardar
+consume la única oportunidad de pasar a registrada. Ningún paso vuelve a
+dejar libre esa clave. La propiedad depende de conservar esa identidad y el
+recibo. No cubre dos claves distintas para la misma intención comercial.
+
+\textbf{Contraejemplo a un corte más fuerte.} En cada diseño existe una
+historia válida en la que se emite un aviso, el control autoriza una
+escritura, luego excluye al nodo y finalmente guarda la escritura.
+El estado final conserva tanto el recibo como la exclusión. Esperar a
+que se resuelvan las acciones pendientes antes de confirmar, o volver a
+validar en el mismo paso que guarda, son alternativas \pendiente{} de
+decisión y prueba. No se deduce cuánto costarían al trabajo sano.
+
+\subsection{Progreso bajo condiciones explícitas}
+
+\textbf{Posibilidad comprobada.} Para una acción libre con nodo habilitado
+y una solicitud que satisface todas las comprobaciones, hay un camino de
+dos pasos hasta el recibo almacenado. También es posible esperar cualquier
+cantidad finita de pasos. La existencia del camino no obliga a recorrerlo.
+
+\textbf{Objetivo de progreso, \pendiente.} Si desde algún momento hay un
+trabajador habilitado que sigue solicitando la misma acción, y se mantienen
+la admisión, el cupo, permisos válidos, respuestas suficientes y el acceso
+a la autoridad y al almacén, queremos que la acción termine registrada.
+Habría que exigir trato justo para cada paso que siga habilitado, de modo
+que ni la autorización ni la persistencia se posterguen para siempre.
+Recibir la respuesta exige además que exista un canal que finalmente la
+entregue. Quedan por modelar ejecuciones infinitas y fallos durante una
+reserva. No hay plazo de finalización demostrado.
+

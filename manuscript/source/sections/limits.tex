@@ -1,0 +1,99 @@
+\section{Límites, supuestos, alternativas y desacuerdos}
+
+\subsection{Lo que este diseño no promete}
+
+\begin{itemize}
+\item \textbf{Detectar.} Todo aviso y todo veredicto se toman como dados, correctos o no. El modelo
+dice qué hace la decisión con ellos.
+\item \textbf{Sobrevivir a la caída de quien decide.} Si el control de datos cae en otras manos, quien
+lo controla decide. Si caen todas las partes, no queda garantía alguna: dos historias con registros
+idénticos pueden esconder resultados opuestos, y sin un testigo que sobreviva no se distinguen.
+\item \textbf{Deshacer.} Un efecto guardado queda guardado. Algunos se pueden compensar con una
+entrada posterior. Los irreversibles, no.
+\item \textbf{Corregir a quien tiene permiso.} Un trabajador que usa mal lo que tiene permitido es,
+para el control, un trabajador en regla.
+\item \textbf{Código correcto.} Una prueba sobre el modelo no verifica el programa ni una instalación.
+Del modelo salen obligaciones para el código, que se cumplen o no aparte.
+\item \textbf{Criptografía.} Se usa la establecida y se la toma como supuesto.
+\end{itemize}
+
+\subsection{Supuestos candidatos}
+
+Son los que el modelo necesita enunciar. Están numerados para poder discutirlos de a uno. Ninguno está
+aprobado.
+
+\begin{enumerate}
+\item \textbf{Control de datos fiel.} Ejecuta la regla tal como está escrita y no hay otro camino a
+los datos.
+\item \textbf{Autoridad fiel.} Emite y registra lo que debe. Una autoridad equivocada es un caso
+aparte, hoy sin cubrir.
+\item \textbf{Registro durable.} Lo que el control y la autoridad guardan sobrevive a un reinicio.
+\item \textbf{Identidades.} Nadie puede hacerse pasar por otro: certificados y canales establecidos.
+\item \textbf{Tiempo.} Cada parte mide plazos con su propio reloj, que no retrocede. La seguridad no
+supone que los mensajes lleguen a tiempo: si no llegan, se rechaza. El progreso sí lo supone. Un reloj
+que se detiene tampoco retrocede, así que prometer un plazo en segundos reales exige además acotar
+cuánto puede atrasarse. Ese supuesto no está justificado todavía.
+\item \textbf{Personas.} Quienes aprueban una readmisión son los que deben ser y son suficientes.
+\item \textbf{Independencia de los observadores.} Que varios observadores fallen por separado es un
+supuesto sobre dónde corren y quién los administra. Ningún ensayo lo demostró: en todos compartieron
+máquina o administrador.
+\end{enumerate}
+
+\subsection{Alternativas}
+
+No son excluyentes entre grupos. Dentro de cada grupo se comparan sin ganador anticipado, y para cada
+una está escrita la observación que la descartaría.
+
+\textbf{Cómo se decide.}
+\begin{itemize}
+\item \emph{Control actual.} Permiso vigente, revisado con la autoridad en cada acción sensible. Una
+fuente registrada puede excluir. Sin aviso, el acceso dura el plazo del permiso.
+\item \emph{Oráculo externo.} Además, hace falta una declaración favorable reciente de una parte
+aparte. Su silencio frena. Acorta el plazo sin aviso y agrega un punto único de parada.
+\item \emph{Varios observadores.} Hacen falta declaraciones recientes de una mayoría, y uno solo puede
+vetar. Tolera una caída. Cuesta más por operación y depende del supuesto de independencia.
+\end{itemize}
+
+\textbf{Qué se corta.}
+\begin{itemize}
+\item \emph{Solo red.} Se cierran las conexiones del excluido. No frena una escritura directa a los
+datos.
+\item \emph{Solo datos.} El control rechaza sus acciones. Sus conexiones entrantes siguen abiertas.
+\item \emph{Ambos.} Cierra los dos caminos, con dos confirmaciones que esperar.
+\end{itemize}
+
+\textbf{Otras dimensiones.} Permisos fijos o renovables. Oráculo operado por un tercero o en una
+cuenta aislada propia. Readmisión por una persona o por varias. Acuerdo entre organizaciones como
+opción de gobierno posterior, nunca en el camino que revoca. Cómputo sobre datos cifrados como línea
+independiente, que no corta nada.
+
+\subsection{Desacuerdos y dudas del equipo}
+
+Quedan escritos tal como están. No se resolvieron por conversación.
+
+\begin{enumerate}
+\item \textbf{Si la escritura en curso es una falla o un residuo.} Una parte del equipo la trata como
+riesgo residual declarado. La revisión crítica sostiene que «aislamiento confirmado» sugiere al lector
+que nada más se guardará, y discrepa con dar por inevitable que una garantía más fuerte frene al
+trabajador sano: bastaría esperar solo las operaciones del nodo excluido, o comprobar la exclusión al
+guardar. Ninguna de las dos alternativas está demostrada.
+\item \textbf{Si el plazo sin aviso del control actual es real.} Se midió con permisos que no se
+renuevan. El piloto no tiene renovación ordinaria, así que el criterio que descartaría al control
+actual no se puede cerrar con lo construido.
+\item \textbf{Si los tres observadores quedaron descartados.} Con dos equipos, su demora superó por
+mucho el presupuesto propuesto. Pero dos de los tres compartían máquina y el presupuesto lo propusimos
+nosotros. Eso puede descartar esa instalación y no el diseño.
+\item \textbf{Si sumar el corte de red vale la pena.} Fue lo único que cerró los dos caminos. En las
+escrituras en curso no fue mejor que solo datos.
+\item \textbf{Si hay algo nuevo.} Varias piezas tienen antecedentes conocidos: permisos cortos,
+revisión fresca, rechazo ante la duda, testigos con mayoría. La hipótesis de aporte es la
+combinación con un flujo durable que nunca es autoridad, y su especificación verificada. La revisión
+de bibliografía puede desmentirla.
+\item \textbf{Cuánto del modelo actual sirve.} Los modelos existentes se escribieron junto con el
+piloto y por partes. Cada pieza cumple su contrato, y eso no demuestra la composición del sistema
+entero. Falta decidir si la especificación los unifica o empieza de un modelo nuevo.
+\item \textbf{Qué se puede concluir cuando se agotan los intentos.} Si el último intento se consume
+justo antes de que vuelva la autoridad, el encargo puede quedar sin terminar y sin nadie que lo
+retome. Falta decidir quién lo reconcilia. Mientras tanto no prometemos que el trabajo legítimo
+termine, solo que puede terminar.
+\end{enumerate}

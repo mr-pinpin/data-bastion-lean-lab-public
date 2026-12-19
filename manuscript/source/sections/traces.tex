@@ -1,0 +1,101 @@
+\section{Seis historias de fallo}
+\label{sec:trazas}
+
+Una exclusión puede frenar un reintento aunque el primer intento ya haya
+dejado su efecto. Para distinguirlos seguimos una sola acción. Las flechas
+indican orden, sin fijar demoras. Dos ramas muestran alternativas. Son casos
+construidos a partir del modelo de la sección~\ref{sec:modelo}. La
+sección~\ref{sec:respaldo} delimita qué se demostró en cada caso.
+
+\filbreak
+\subsection{Cuando se pierde hasta el último testigo}
+
+Si todos los trabajadores dejan de ser confiables, el control y el almacén
+todavía pueden imponer una prohibición. Quitamos ahora también esa confianza.
+Nadie conserva una copia independiente de lo ocurrido.
+
+\includegraphics[width=\linewidth,alt={El mismo informe puede ocultar una escritura prohibida.}]{figures/traces/perdida.png}
+
+\textbf{Límite de la garantía.} Una misma acción prohibida puede quedar sin
+efecto o guardarse y, en ambas historias, el lector recibe el mismo informe
+de rechazo. Cualquier veredicto binario basado solo en ese informe falla en
+una historia. Estas dos historias se comparan fuera del supuesto de almacén fiel
+que se usa en los cinco casos siguientes.
+
+\filbreak
+\subsection{Un observador deja de responder}
+
+El nodo está habilitado y la solicitud satisface el control básico.
+Una fuente calla. El control mira qué declaraciones vigentes recibió
+para esta decisión.
+
+\includegraphics[width=\linewidth,alt={Dos respuestas vigentes sin veto permiten continuar. Con el oráculo solo y en silencio se rechaza.}]{figures/traces/silencio.png}
+
+\textbf{Disponibilidad y veto} (\ref{debe:silencio}, \ref{gris:veto}).
+Con tres fuentes, dos respuestas favorables vigentes y ningún veto recibido
+permiten autorizar. Con un único oráculo en silencio, se rechaza el intento
+y la acción sigue libre. El silencio por sí solo no excluye al nodo.
+Si la fuente ausente guardaba una sospecha, esta no figura entre las
+respuestas. Garantizar su entrega queda \pendiente.
+
+\filbreak
+\subsection{El oráculo se equivoca a favor del trabajador}
+
+Un trabajador ya está comprometido. El control aún no registró una
+exclusión. El oráculo declara que todo está en orden. Mantenemos vigente
+esa declaración y cambiamos solo el vencimiento del permiso.
+
+\includegraphics[width=\linewidth,alt={Un informe favorable erróneo no habilita el permiso vencido.}]{figures/traces/favorable.png}
+
+\textbf{Límite del permiso} (\ref{nunca:favorable}). Con los demás requisitos
+satisfechos, el trabajador puede usar el permiso vigente pese al error.
+Si el permiso vence justo al decidir, el control rechaza la acción. Una declaración favorable conserva el límite del control básico.
+La intención del trabajador queda fuera de lo que el control sabe.
+
+\filbreak
+\subsection{El control excluye al nodo con una escritura pendiente}
+
+Se emite el aviso. Antes de registrarlo, el control comprueba la solicitud
+y la autoriza. Registra entonces la exclusión. Por último el almacén guarda
+la escritura con su recibo.
+
+\includegraphics[width=\linewidth,alt={Avisar, autorizar, excluir y guardar. El nodo queda excluido y la acción registrada.}]{figures/traces/curso.png}
+
+\textbf{Corte} (\ref{gris:curso}, \ref{nunca:posterior}). Este orden es posible
+en los tres diseños. El nodo sigue excluido y la acción queda registrada.
+Hasta la readmisión se impiden nuevas autorizaciones y la devolución del
+recibo al nodo. Prohibir además que se guarde lo ya autorizado exigiría
+otra regla. Queda \pendiente{} decidir qué debe confirmar el corte.
+
+\filbreak
+\subsection{Se pierde la respuesta y luego se rechaza el reintento}
+
+En un caso el trabajador se detiene antes del envío. En el otro, el control
+autoriza, el almacén guarda y la respuesta se pierde. En ambos, el control
+excluye al nodo antes de que este reintente.
+
+\includegraphics[width=\linewidth,alt={El reintento se rechaza tanto si quedó recibo como si no se llegó a enviar.}]{figures/traces/respuesta.png}
+
+\textbf{Qué sabe el flujo} (\ref{gris:rechazo}, \ref{debe:recibo}).
+El rechazo del reintento es compatible con cero o un efecto previo.
+Solo en el segundo caso queda recibo. Sigue \pendiente{} modelar la vista
+del flujo y el acceso del supervisor al registro completo.
+
+\subsection{Vuelve la autoridad y el flujo retoma el pedido}
+
+Sin autoridad, el control rechaza tanto una nueva escritura como la entrega
+del recibo (\ref{debe:sinautoridad}). Al volver la conexión, un nodo habilitado
+reintenta con la misma clave. El control comprueba todo de nuevo. Si se retiró
+la admisión, rechaza el pedido. Si sigue todo en regla, hay dos caminos.
+
+\includegraphics[width=\linewidth,alt={Con comprobación favorable se guarda por primera vez o se devuelve el recibo previo.}]{figures/traces/retorno.png}
+
+\textbf{Seguridad} (\ref{nunca:memoria}, \ref{nunca:doble}). Si la acción
+está libre, se autoriza y se guarda una vez. Si ya está registrada, se
+devuelve el recibo sin otro efecto. Una reserva pendiente no entra en
+ninguna rama. Cómo resolverla tras una caída queda \pendiente.
+
+\textbf{Progreso} (\ref{debe:recupera}). Si todos callan, la acción libre puede seguir libre.
+Queda \pendiente{} demostrar que, con un ejecutor que coopera, condiciones
+estables y trato justo, la acción termina. Para que el flujo se entere,
+además debe llegar la respuesta.

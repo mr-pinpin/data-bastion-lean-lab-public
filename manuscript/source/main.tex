@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=24mm]{geometry}
+\usepackage{array,tabularx,booktabs,graphicx,amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Trabajadores contenidos: borrador de especificación},pdfauthor={Data Bastion}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\pendiente}{\textsc{pendiente}}
+\newcommand{\contexto}[1]{\emph{Contexto, no prueba.} #1}
+\newcommand{\seccion}[2]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{\section{#2}\emph{Sección todavía no escrita.}}}
+
+\newcounter{debe}\newcounter{nunca}\newcounter{gris}
+\renewcommand{\thedebe}{D\arabic{debe}}
+\renewcommand{\thenunca}{N\arabic{nunca}}
+\renewcommand{\thegris}{G\arabic{gris}}
+\newcommand{\debe}[2]{\refstepcounter{debe}\label{debe:#1}\par\textbf{\thedebe. #2.}\ }
+\newcommand{\nunca}[2]{\refstepcounter{nunca}\label{nunca:#1}\par\textbf{\thenunca. #2.}\ }
+\newcommand{\gris}[2]{\refstepcounter{gris}\label{gris:#1}\par\textbf{\thegris. #2.}\ }
+
+\begin{document}
+
+{\small BORRADOR v1.1 \hfill EDICIÓN PÚBLICA \hfill 19 de diciembre de 2026}
+
+{\LARGE\bfseries Trabajadores contenidos}\par
+{\large Qué debe seguir valiendo cuando las máquinas que hacen el trabajo dejan de ser confiables}
+
+\medskip
+\textbf{Qué es esta edición.} Es un borrador de trabajo que se publica para discutirlo. Contiene resultados sobre un modelo, bajo los supuestos que se enumeran. No es un protocolo aprobado ni una garantía de ningún producto, y nada de lo que dice fue verificado sobre un programa o una instalación. Lo que falta demostrar o decidir está marcado como \pendiente, y las reservas de quienes contribuyeron están en la última sección. Esta edición omite un apartado que describe un piloto privado.
+
+\textbf{Para qué sirve este borrador.} Es una especificación para discutir, escrita antes de seguir
+construyendo. Dice qué entendimos que se quiere, da ejemplos de lo que debe ocurrir y de lo que nunca
+debe ocurrir, y deja a la vista los supuestos, los límites, las alternativas y los desacuerdos. Se
+puede leer sin abrir Lean.
+
+\textbf{Qué no es.} No es un informe de resultados. Las mediciones anteriores aparecen como contexto:
+muestran qué hizo un piloto en un entorno desechable y con datos inventados, y no prueban que el diseño
+sea correcto. Una demostración sobre un modelo tampoco dice nada sobre el código. Que algo de esto sea
+nuevo es una hipótesis hasta terminar la revisión de la bibliografía.
+
+\textbf{Cómo leerlo.} Las decisiones que pedimos a quienes aprueban la especificación están en la primera sección. Si
+una respuesta cambia, cambia el modelo. Después vienen lo que entendimos, los ejemplos, el modelo y sus
+garantías, seis historias de fallo, el paso del modelo al código, el trabajo relacionado, la tabla que
+dice qué respalda cada afirmación y una revisión crítica que no resolvimos por conversación.
+
+\textbf{En qué estado está.} Los teoremas que cita la tabla de respaldo fueron comprobados por Lean
+sobre el modelo, sin axiomas. Cubren decisiones y secuencias de una sola acción en un solo control.
+No cubren el progreso, la composición del sistema entero, varias copias del control, a las personas
+que aprueban, ni la correspondencia con ningún programa. Todo eso figura como \pendiente.
+
+\tableofcontents
+
+\seccion{questions}{Decisiones para quienes aprueban la especificación}
+\seccion{intent}{Qué entendimos que quieren}
+\seccion{examples}{Lo que debe ocurrir y lo que nunca debe ocurrir}
+\seccion{limits}{Límites, supuestos, alternativas y desacuerdos}
+\seccion{model}{Modelo: estados, transiciones y amenazas}
+\seccion{guarantees}{Garantías de seguridad y de progreso}
+\seccion{traces}{Trazas de fallo}
+\seccion{refinement}{Del modelo al código}
+\seccion{related}{Trabajo relacionado}
+\seccion{claims}{Cada afirmación y su respaldo}
+\seccion{review}{Revisión crítica}
+\seccion{attestations}{Declaraciones de quienes contribuyeron}
+
+\IfFileExists{refs.bib}{\bibliographystyle{plain}\bibliography{refs}}{}
+
+\end{document}

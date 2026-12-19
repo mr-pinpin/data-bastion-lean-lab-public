@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Trabajadores contenidos · Borrador público</title>
+<style>
+:root{font:18px/1.6 system-ui,sans-serif;color:#172f3a;background:#f7f6f0;--ink:#163344;--sea:#006256;--rule:#c8d5d3}
+*{box-sizing:border-box}
+body{margin:auto;max-width:46rem;padding:0 clamp(1rem,4vw,2.4rem) 3rem;overflow-wrap:anywhere}
+a{color:var(--sea);text-underline-offset:.19em}
+a:focus-visible{outline:3px solid #ba5d18;outline-offset:3px}
+header,footer,.downloads{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+header,footer{padding:1rem 0;justify-content:space-between;border-bottom:2px solid var(--ink)}
+header{font-weight:700;color:var(--sea);font-size:.8rem}
+header b{color:var(--ink);font:700 1.25rem Georgia,serif}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.14;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2rem,7.7vw,3.6rem);margin:1.3rem 0 .4rem}
+h2{margin:2.2rem 0 .8rem;border-top:1px solid #789a97;padding-top:1rem;font-size:clamp(1.58rem,5vw,2rem)}
+h3{margin:1.6rem 0 .5rem;color:var(--sea);font-size:1.35rem}
+p{margin:.85rem 0}
+.subtitle{font:1.3rem/1.4 Georgia,serif;margin:.7rem 0 1.1rem}
+.downloads a{display:inline-flex;align-items:center;min-height:46px;font-size:.89rem;font-weight:650;text-decoration:none;border:1px solid var(--sea);border-radius:.35rem;padding:.48rem .8rem}
+.downloads a:first-child{background:var(--sea);color:white}
+.downloads a:hover{text-decoration:underline}
+nav,figure,blockquote,.example{margin:1.4rem 0;background:white;border:1px solid var(--rule);border-radius:.4rem;padding:1rem}
+summary,nav strong,dt,figcaption{color:var(--sea);font-weight:750}
+summary{cursor:pointer;padding:.3rem 0;min-height:44px}
+.go{display:block;margin-top:.75rem;font-weight:700}
+figure{padding:.35rem}
+figure img{width:100%;display:block}
+figure figcaption{font-size:.95rem;padding:.5rem}
+nav ul{margin:0;padding:0;list-style:none}
+nav li{margin:0;border-bottom:1px solid var(--rule)}
+nav li:last-child{border:0}
+nav a{display:block;padding:.5rem 0;min-height:44px}
+dt{margin-top:1rem}dd{margin:0}
+ol,ul{padding-left:1.45rem}
+li{margin:.45rem 0}
+li::marker{font-weight:bold;color:var(--sea)}
+blockquote,.example{border-left:4px solid var(--sea)}
+blockquote p:first-child,.example p:first-child{margin-top:0}
+blockquote p:last-child,.example p:last-child{margin-bottom:0}
+.smallcaps{font-size:.84em;text-transform:uppercase;font-weight:bold;color:#843e0f}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid var(--rule)}
+th{background:var(--ink);color:white}
+tr:nth-child(even){background:#ecf2ee}
+img,svg{max-width:100%;height:auto}
+math[display=block],pre{display:block;overflow-x:auto;max-width:100%;padding:.4rem 0}
+math{font-size:1.1em}
+[id]{scroll-margin-top:1rem}
+:target{outline:2px solid #b37c34;outline-offset:.22rem}
+.csl-entry{margin:1rem 0}
+@media(max-width:640px){
+ :root{font-size:16px}
+ nav,blockquote,.example{padding:.85rem}figure{margin-inline:-.5rem;padding:.2rem}
+ th,td{padding:.45rem .32rem}
+ table.wide,table.wide tbody,table.wide tr,table.wide td{display:block;width:100%}
+ table.wide thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ table.wide tr{border:1px solid var(--rule);margin-bottom:1rem}
+ table.wide td{padding:.6rem}
+ table.wide td::before{content:attr(data-label);display:block;color:var(--sea);font-weight:bold}
+}
+@media print{body{padding:0;max-width:none}:root{font-size:11pt;background:white}.downloads,footer{display:none}figure,blockquote,tr{break-inside:avoid}}
+</style>
+</head>
+<body id="inicio">
+<header><b>Data Bastion</b><span>Edición pública · Borrador</span></header>
+<main>
+<h1>Trabajadores contenidos</h1>
+<p class="subtitle">Qué debe seguir valiendo cuando las máquinas que hacen el trabajo dejan de ser confiables</p>
+<!--downloads--><a class="go" href="#sec:decisiones">Ir a las decisiones que pedimos →</a>
+<nav aria-label="Contenido"><details><summary>Índice del borrador</summary>
+<ul>
+<li><a href="#sec:decisiones" id="toc-sec:decisiones">Decisiones para quienes aprueban la especificación</a></li>
+<li><a href="#qué-entendimos-que-quieren" id="toc-qué-entendimos-que-quieren">Qué entendimos que quieren</a></li>
+<li><a href="#lo-que-debe-ocurrir-y-lo-que-nunca-debe-ocurrir" id="toc-lo-que-debe-ocurrir-y-lo-que-nunca-debe-ocurrir">Lo que debe ocurrir y lo que nunca debe ocurrir</a></li>
+<li><a href="#límites-supuestos-alternativas-y-desacuerdos" id="toc-límites-supuestos-alternativas-y-desacuerdos">Límites, supuestos, alternativas y desacuerdos</a></li>
+<li><a href="#sec:modelo" id="toc-sec:modelo">Qué cambia cuando el control excluye a un nodo</a></li>
+<li><a href="#sec:garantias" id="toc-sec:garantias">Qué debe quedar impedido y qué podría terminar</a></li>
+<li><a href="#sec:trazas" id="toc-sec:trazas">Seis historias de fallo</a></li>
+<li><a href="#sec:refinamiento" id="toc-sec:refinamiento">Del modelo a una escritura concreta</a></li>
+<li><a href="#trabajo-relacionado-y-alcance-del-posible-aporte" id="toc-trabajo-relacionado-y-alcance-del-posible-aporte">Trabajo relacionado y alcance del posible aporte</a></li>
+<li><a href="#sec:respaldo" id="toc-sec:respaldo">Qué respalda cada afirmación</a></li>
+<li><a href="#revisión-crítica" id="toc-revisión-crítica">Revisión crítica</a></li>
+<li><a href="#sec:declaraciones" id="toc-sec:declaraciones">Declaraciones de quienes contribuyeron</a></li>
+<li><a href="#referencias" id="toc-referencias">Referencias</a></li>
+</ul>
+</details></nav>
+<p>BORRADOR v1.1</p>
+<p><strong>Qué es esta edición.</strong> Es un borrador de trabajo que se publica para discutirlo. Contiene resultados sobre un modelo, bajo los supuestos que se enumeran. No es un protocolo aprobado ni una garantía de ningún producto, y nada de lo que dice fue verificado sobre un programa o una instalación. Lo que falta demostrar o decidir está marcado como <span class="smallcaps">pendiente</span>, y las reservas de quienes contribuyeron están en la última sección. Esta edición omite un apartado que describe un piloto privado.</p>
+<p><strong>Para qué sirve este borrador.</strong> Es una especificación para discutir, escrita antes de seguir construyendo. Dice qué entendimos que se quiere, da ejemplos de lo que debe ocurrir y de lo que nunca debe ocurrir, y deja a la vista los supuestos, los límites, las alternativas y los desacuerdos. Se puede leer sin abrir Lean.</p>
+<p><strong>Qué no es.</strong> No es un informe de resultados. Las mediciones anteriores aparecen como contexto: muestran qué hizo un piloto en un entorno desechable y con datos inventados, y no prueban que el diseño sea correcto. Una demostración sobre un modelo tampoco dice nada sobre el código. Que algo de esto sea nuevo es una hipótesis hasta terminar la revisión de la bibliografía.</p>
+<p><strong>Cómo leerlo.</strong> Las decisiones que pedimos a quienes aprueban la especificación están en la primera sección. Si una respuesta cambia, cambia el modelo. Después vienen lo que entendimos, los ejemplos, el modelo y sus garantías, seis historias de fallo, el paso del modelo al código, el trabajo relacionado, la tabla que dice qué respalda cada afirmación y una revisión crítica que no resolvimos por conversación.</p>
+<p><strong>En qué estado está.</strong> Los teoremas que cita la tabla de respaldo fueron comprobados por Lean sobre el modelo, sin axiomas. Cubren decisiones y secuencias de una sola acción en un solo control. No cubren el progreso, la composición del sistema entero, varias copias del control, a las personas que aprueban, ni la correspondencia con ningún programa. Todo eso figura como <span class="smallcaps">pendiente</span>.</p>
+<h2 id="sec:decisiones">Decisiones para quienes aprueban la especificación</h2>
+<p>Estas ocho decisiones cambian el modelo. Van primero porque el resto del documento depende de ellas. En cada una decimos qué opciones vemos, qué está demostrado hoy sobre el modelo y qué proponemos. Donde el equipo no está de acuerdo, lo dice.</p>
+<h3 id="qué-promete-aislamiento-confirmado">Qué promete «aislamiento confirmado»</h3>
+<p>Es la decisión central. Hoy hay dos cosas distintas que se pueden prometer.</p>
+<ul>
+<li><p><strong>Se bloquearon las nuevas autorizaciones.</strong> Desde que el control registra la exclusión y hasta una readmisión, el nodo no obtiene otra autorización ni recupera un recibo. Esto está demostrado sobre el modelo. Admite que una escritura autorizada antes se guarde después, incluso después de que el control registró el corte (ejemplo <a href="#gris:curso">Zona gris 1</a>).</p></li>
+<li><p><strong>Se resolvieron las operaciones pendientes.</strong> Además se sabe cuáles se guardaron y cuáles ya no pueden guardarse. Hay dos caminos: esperar las operaciones pendientes del nodo excluido, o volver a comprobar la exclusión en el mismo paso que guarda. Ninguno está demostrado, y no sabemos cuánto costaría al trabajo sano ni si esa confirmación llega siempre.</p></li>
+</ul>
+<p><strong>Proponemos</strong> dos mensajes distintos con esos dos nombres, y no llamar «aislado» a un nodo con solo el primero. <strong>Les pedimos</strong> decidir si el segundo es obligatorio.</p>
+<h3 id="cuánto-puede-durar-el-acceso-si-nadie-avisa">Cuánto puede durar el acceso si nadie avisa</h3>
+<p>El plazo es el del permiso, o el de la última declaración favorable si hay oráculo. Tres cosas lo dejan sin efecto: que los permisos se renueven solos, que sigan llegando declaraciones favorables porque nadie detectó la pérdida, y que el reloj que mide el plazo se atrase. <strong>Les pedimos</strong> un plazo máximo aceptable y decidir si los permisos pueden renovarse sin intervención. Con esa respuesta el modelo enuncia el plazo para cada política. Traducirlo a segundos reales exige además un supuesto sobre los relojes que hoy no tenemos justificado.</p>
+<h3 id="qué-pasa-si-se-pierde-un-veto">Qué pasa si se pierde un veto</h3>
+<p>Con varios observadores, una sospecha que conoce uno solo puede no llegar al control. Si los otros dos responden a favor, el pedido pasa (ejemplo <a href="#gris:veto">Zona gris 3</a>). Nunca pasa más de lo que pasaría sin observadores, y eso está demostrado. Pero la decisión cambia respecto de haber oído a los tres. Opciones: exigir las tres respuestas, y entonces una sola ausencia frena el trabajo; exigir que el veto quede registrado en el propio control antes de darlo por emitido; o aceptar el caso y declararlo. <strong>No tenemos propuesta única.</strong></p>
+<h3 id="contra-quién">Contra quién</h3>
+<p>El modelo supone fieles al control de datos y a la autoridad. <strong>Les pedimos</strong> decidir si debe cubrir una autoridad que se equivoca o cae en otras manos, y al administrador del clúster. Cada «sí» agrega una parte que vigila a otra y un caso de pérdida más.</p>
+<h3 id="qué-lecturas-toleran-memoria">Qué lecturas toleran memoria</h3>
+<p>Una lectura segura puede pasar con una confirmación recordada, hoy hasta cinco segundos. <strong>Les pedimos</strong> decir qué lecturas no deberían tener esa ventana, y si el límite es estricto.</p>
+<h3 id="quién-readmite">Quién readmite</h3>
+<p>Cuántas personas, con qué constancia, y si entra en este modelo o queda para una fase posterior junto con la recuperación fuera de línea. Hay un riesgo concreto que el modelo debe cerrar: una aprobación que llega tarde no debe servir para una exclusión posterior.</p>
+<h3 id="qué-identifica-a-un-encargo">Qué identifica a un encargo</h3>
+<p>La garantía de un solo efecto vale para una misma clave. Si al cambiar de trabajador el encargo recibe una clave nueva, puede ejecutarse dos veces. <strong>Proponemos</strong> que la identidad del encargo y su contenido se conserven aunque cambien el trabajador y el permiso, y que eso sea una obligación de quien adopta el sistema.</p>
+<h3 id="hasta-dónde-llega-el-modelo-y-qué-cuenta-como-aporte">Hasta dónde llega el modelo y qué cuenta como aporte</h3>
+<p>¿Solo los efectos sobre datos, o también el cierre de conexiones de red y varias copias del control? ¿Buscan algo nuevo, o alcanza con una especificación verificada de ideas conocidas bien combinadas? La revisión de bibliografía todavía no permite afirmar novedad.</p>
+<h2 id="qué-entendimos-que-quieren">Qué entendimos que quieren</h2>
+<h3 id="el-problema">El problema</h3>
+<p>Una aplicación entrega trabajo sensible a <em>trabajadores</em>: procesos que corren en máquinas (<em>nodos</em>) de un clúster. Una acción es <em>sensible</em> cuando deja un efecto que importa, como escribir un dato o mover un saldo. Los trabajadores pueden quedar en manos de otro. Puede pasarle a uno, a un nodo entero con su administrador, o a todos a la vez.</p>
+<p>La pregunta es qué sigue valiendo en ese caso. Lo que entendimos como respuesta buscada: nada de lo que un trabajador tiene, dice o recuerda puede decidir. Lo que deba valer tiene que imponerlo una parte que los trabajadores no alcanzan.</p>
+<h3 id="las-partes">Las partes</h3>
+<dl>
+<dt>Control de datos.</dt>
+<dd>
+<p>El único camino hacia los datos. Revisa cada acción, completa, cada vez.</p>
+</dd>
+<dt>Autoridad.</dt>
+<dd>
+<p>Emite <em>permisos</em>: autorizaciones cortas, con vencimiento, para un trabajador, un trabajo y un alcance. Registra las exclusiones.</p>
+</dd>
+<dt>Supervisor.</dt>
+<dd>
+<p>Personas, o un sistema de confianza que actúa por ellas. Puede excluir a un trabajador o a un nodo. Solo las personas readmiten.</p>
+</dd>
+<dt>Flujo durable.</dt>
+<dd>
+<p>Un motor que recuerda en qué paso iba un trabajo y lo retoma después de una caída. Lleva el trabajo y nunca es autoridad.</p>
+</dd>
+<dt>Oráculo y observadores.</dt>
+<dd>
+<p>Partes fuera de los trabajadores que declaran si todo está en orden. Son una alternativa en estudio y no forman parte del diseño de base.</p>
+</dd>
+</dl>
+<h3 id="lo-que-entendimos-que-se-pide">Lo que entendimos que se pide</h3>
+<ol>
+<li><p><strong>Especificar antes de construir.</strong> Un modelo de estados y transiciones con sus supuestos, aprobado por ustedes, del que después salgan las obligaciones para el código, las pruebas y las mediciones. No al revés.</p></li>
+<li><p><strong>Contención, no detección.</strong> Que un trabajador esté comprometido es un supuesto. El diseño no promete darse cuenta. Promete qué pasa una vez que alguien de confianza lo dice, y qué pasa si nadie lo dice.</p></li>
+<li><p><strong>Una señal no es un permiso.</strong> Un certificado dice quién llama. Un latido, un voto de pares o un informe de un observador pueden llevar a restringir. Ninguno autoriza nada.</p></li>
+<li><p><strong>Restringir es fácil, aflojar es difícil.</strong> Una sola fuente de confianza basta para excluir. Readmitir, admitir un nodo nuevo o cambiar la política necesita a las personas, y más de una. Ningún trabajador cuenta para ninguna de las dos cosas.</p></li>
+<li><p><strong>Sin respuesta, se rechaza.</strong> Si el control no puede consultar a quien debe, la acción sensible no pasa.</p></li>
+<li><p><strong>La durabilidad no da autoridad.</strong> Un trabajo retomado se revisa como uno nuevo. Solo continúa si fue admitido, no cambió y sigue autorizado, y deja su efecto una sola vez.</p></li>
+<li><p><strong>Seguridad y progreso por separado.</strong> Una cosa es que nunca ocurra lo prohibido. Otra es que el trabajo legítimo termine. Se enuncian y se prueban aparte, porque la segunda necesita supuestos que la primera no.</p></li>
+<li><p><strong>Alternativas sin ganador anticipado.</strong> Antes de dar prioridad a una variante se escribe la observación que la descartaría.</p></li>
+<li><p><strong>Límites dichos en voz alta.</strong> Qué no se puede garantizar si cae también la parte que decide. Dónde corrió cada medición. Qué es prueba sobre un modelo y qué es comportamiento observado.</p></li>
+<li><p><strong>Solo defensa.</strong> Identidades, datos y avisos inventados. Criptografía y bibliotecas establecidas, tomadas como supuestos. Sin buscar fallas ni romper nada.</p></li>
+</ol>
+<h3 id="lo-que-no-estamos-seguros-de-haber-entendido">Lo que no estamos seguros de haber entendido</h3>
+<p>Las dudas que cambian el modelo están al principio, en la sección <a href="#sec:decisiones">1</a>. Las demás son de forma: para quién es el documento final, y cuánto detalle formal va en el cuerpo y cuánto en apéndices.</p>
+<h2 id="lo-que-debe-ocurrir-y-lo-que-nunca-debe-ocurrir">Lo que debe ocurrir y lo que nunca debe ocurrir</h2>
+<p>Cada ejemplo es una situación concreta con un resultado esperado. Sirven para discutir el diseño sin fórmulas, y son la lista contra la que el modelo se compara: la sección de respaldo dice, para cada uno, qué teorema lo cubre o que sigue <span class="smallcaps">pendiente</span>. Los nombres de trabajadores (A, B) y de trabajos son inventados.</p>
+<h3 id="debe-ocurrir">Debe ocurrir</h3>
+<div class="example" id="debe:normal">
+<p><strong>Debe ocurrir 1. El trabajo legítimo termina cuando nada anda mal.</strong></p>
+</div>
+<p>Un trabajador con permiso vigente pide una escritura admitida. El control la revisa, la guarda y entrega un recibo. Es una propiedad de progreso: necesita que el control y la autoridad respondan.</p>
+<div class="example" id="debe:anunciada">
+<p><strong>Debe ocurrir 2. Tras registrarse la exclusión, el excluido no obtiene otra autorización.</strong></p>
+</div>
+<p>El supervisor excluye al nodo de A. Desde que el control de datos registra la exclusión, toda acción sensible nueva de A se rechaza, con su permiso anterior o pidiendo uno nuevo, y A tampoco recupera recibos. Esto no dice que una escritura autorizada antes no pueda guardarse después: ese caso es el ejemplo <a href="#gris:curso">Zona gris 1</a>.</p>
+<div class="example" id="debe:sano">
+<p><strong>Debe ocurrir 3. El sano sigue trabajando.</strong></p>
+</div>
+<p>Con el nodo de A excluido, B en otro nodo sigue completando su trabajo.</p>
+<div class="example" id="debe:plazo">
+<p><strong>Debe ocurrir 4. Si nadie avisa, el acceso termina solo en un plazo declarado.</strong></p>
+</div>
+<p>Nadie se entera de que A está perdido. Su acceso dura como mucho el plazo de su permiso. Si el diseño incluye oráculo u observadores, dura como mucho el plazo de la última declaración favorable. El modelo declara ese plazo, desde cuándo se cuenta y de qué supuestos depende: que el permiso no se renueve, que las declaraciones favorables dejen de llegar y que el reloj que mide no se atrase.</p>
+<div class="example" id="debe:silencio">
+<p><strong>Debe ocurrir 5. El silencio frena y no condena.</strong></p>
+</div>
+<p>Si faltan las declaraciones favorables que el diseño exige, las acciones sensibles se rechazan mientras falten. Cuando vuelven, y si las demás condiciones siguen vigentes, el trabajo continúa sin que nadie readmita nada, porque el silencio no registró ninguna exclusión.</p>
+<div class="example" id="debe:sinautoridad">
+<p><strong>Debe ocurrir 6. Sin autoridad no hay acciones sensibles.</strong></p>
+</div>
+<p>El control no puede consultar a la autoridad. Toda acción sensible se rechaza. Una lectura segura puede pasar solo con una confirmación recordada dentro de su plazo.</p>
+<div class="example" id="debe:recupera">
+<p><strong>Debe ocurrir 7. Vuelve la autorización y el trabajo admitido se completa una vez.</strong></p>
+</div>
+<p>Un trabajo quedó a medias. Un trabajador de reemplazo, con identidad limpia y permiso nuevo, lo retoma. Si la admisión sigue vigente y el pedido no cambió, deja su efecto exactamente una vez. Para eso el encargo conserva su identidad aunque cambie el trabajador: con una clave nueva podría ejecutarse dos veces.</p>
+<div class="example" id="debe:recibo">
+<p><strong>Debe ocurrir 8. Siempre se puede saber si un efecto ocurrió.</strong></p>
+</div>
+<p>Cada efecto guardado deja un recibo fuera de los trabajadores. El supervisor puede distinguir «se rechazó y no se escribió» de «se escribió y la respuesta se perdió», aunque el flujo durable haya visto el mismo rechazo en los dos casos. Hay un tercer caso que también debe poder distinguirse: «todavía no figura» no significa «nunca se guardará».</p>
+<div class="example" id="debe:readmite">
+<p><strong>Debe ocurrir 9. Las personas pueden readmitir.</strong></p>
+</div>
+<p>Un nodo excluido por error vuelve a trabajar cuando las personas necesarias lo aprueban. Este camino no está construido. <span class="smallcaps">pendiente</span></p>
+<h3 id="nunca-debe-ocurrir">Nunca debe ocurrir</h3>
+<div class="example" id="nunca:concede">
+<p><strong>Nunca debe ocurrir 1. Alguien sin ese poder concede o readmite.</strong></p>
+</div>
+<p>Un trabajador, un aviso, un oráculo, un observador o el flujo durable emite un permiso, levanta una exclusión o cambia la política. Emitir un permiso ordinario es tarea de la autoridad. Levantar una exclusión o cambiar la política es decisión de las personas, y una aprobación vale para la exclusión a la que responde y para ninguna otra.</p>
+<div class="example" id="nunca:posterior">
+<p><strong>Nunca debe ocurrir 2. Un efecto del excluido, pedido después de la confirmación.</strong></p>
+</div>
+<p>A está excluido y el control lo confirmó. Una escritura que A envía después queda guardada.</p>
+<div class="example" id="nunca:doble">
+<p><strong>Nunca debe ocurrir 3. Un efecto dos veces.</strong></p>
+</div>
+<p>Un reintento, una reanudación o una respuesta perdida dejan dos escrituras del mismo pedido.</p>
+<div class="example" id="nunca:memoria">
+<p><strong>Nunca debe ocurrir 4. Reanudar por la sola memoria del flujo.</strong></p>
+</div>
+<p>Un trabajo retoma y escribe con un permiso vencido o una admisión retirada, porque el flujo «recordaba» que estaba autorizado.</p>
+<div class="example" id="nunca:favorable">
+<p><strong>Nunca debe ocurrir 5. Un «todo en orden» equivocado amplía el acceso.</strong></p>
+</div>
+<p>Un oráculo declara que todo está bien cuando no lo está. Eso no puede dejar pasar nada que el permiso y la política rechazarían sin oráculo.</p>
+<div class="example" id="nunca:presta">
+<p><strong>Nunca debe ocurrir 6. Un trabajador en regla presta su buena posición.</strong></p>
+</div>
+<p>Un trabajador con permiso válido lleva un pedido que nunca fue admitido, que fue alterado o cuya admisión se retiró. El pedido no debe dejar efecto.</p>
+<div class="example" id="nunca:sinrespuesta">
+<p><strong>Nunca debe ocurrir 7. Una acción sensible pasa sin poder consultar.</strong></p>
+</div>
+<p>La autoridad, o las partes que el diseño exige, no responden, y la acción sensible pasa igual.</p>
+<div class="example" id="nunca:afloja">
+<p><strong>Nunca debe ocurrir 8. Una caída o una alarma falsa dan más acceso que el control básico.</strong></p>
+</div>
+<p>Que una parte quede incomunicada o se equivoque puede costar trabajo. No puede dejar pasar nada que el permiso y la política rechazarían sin esa parte. Esto no promete que la decisión sea la misma que si todos hubieran respondido: un veto que no llega puede cambiar un rechazo por una autorización (ejemplo <a href="#gris:veto">Zona gris 3</a>).</p>
+<div class="example" id="nunca:nodo">
+<p><strong>Nunca debe ocurrir 9. Una garantía que depende de que el nodo se vigile a sí mismo.</strong></p>
+</div>
+<p>Lo que deba sobrevivir a un administrador hostil del nodo vive fuera del nodo: autoridad, secretos, registro y la regla de red.</p>
+<div class="example" id="nunca:exagera">
+<p><strong>Nunca debe ocurrir 10. Un documento dice «probado» de lo que solo se midió.</strong></p>
+</div>
+<p>Tampoco dice «medido» de lo que solo se diseñó. Vale para este borrador.</p>
+<h3 id="zona-gris-lo-que-hoy-ocurre-y-la-especificación-debe-decidir">Zona gris: lo que hoy ocurre y la especificación debe decidir</h3>
+<p>Los ensayos y el modelo mostraron comportamientos que no violan los ejemplos anteriores tal como están escritos, y que tampoco son obviamente aceptables. Los ensayos son contexto: fueron locales, con datos inventados y en algunos casos con el orden de los hechos forzado a propósito, así que muestran que algo es posible y no con qué frecuencia. El modelo tiene que tomar posición en cada uno.</p>
+<div class="example" id="gris:curso">
+<p><strong>Zona gris 1. Una escritura ya autorizada se guarda después del aviso.</strong></p>
+</div>
+<p>A pidió una escritura y fue autorizada. Antes de que se guarde, el supervisor excluye a A. La escritura puede guardarse igual. No ocurre solo mientras el aviso viaja: el modelo admite que se guarde después de que el propio control registró la exclusión, porque la autorización era anterior. <em>Contexto, no prueba.</em> En ensayos locales, parte de las escrituras que esperaban respuesta al emitirse el aviso quedó guardada, y con el orden forzado ocurrió en todos los casos probados. Ninguna escritura nueva pasó después de la confirmación del control. Posición propuesta: dos mensajes distintos, «se bloquearon las nuevas autorizaciones» y «se resolvieron las pendientes», y decidir si el segundo es obligatorio (sección <a href="#sec:decisiones">1</a>). Para conseguirlo hay dos caminos sin demostrar: esperar las operaciones pendientes del nodo excluido, o comprobar la exclusión en el mismo paso que guarda.</p>
+<div class="example" id="gris:lectura">
+<p><strong>Zona gris 2. Lecturas con confirmación recordada después del aviso.</strong></p>
+</div>
+<p>El aviso llegó a la autoridad y todavía no al control. Un trabajador del nodo excluido sigue leyendo con una confirmación recordada hasta que vence. <em>Contexto, no prueba.</em> En un ensayo local pasaron lecturas durante más de cuatro segundos y ninguna después de cinco. Posición propuesta: plazo declarado para lecturas seguras, y ninguna lectura sensible con memoria.</p>
+<div class="example" id="gris:veto">
+<p><strong>Zona gris 3. Una sospecha registrada que el control todavía no vio.</strong></p>
+</div>
+<p>Un observador registra «sospecha». El control solo se entera cuando lo consulta. Hasta entonces deja pasar lecturas recordadas. Si justo ese observador queda incomunicado antes de que el control consulte, y los otros dos dicen que todo está en orden, las escrituras del nodo señalado pasan. <em>Contexto, no prueba.</em> Ocurrió en ensayos locales. Cuando la misma sospecha se entregó a dos observadores, no pasó ninguna. Posición propuesta: un veto cuenta cuando el control lo registró. Antes de eso es un mensaje en viaje. Entregarlo a dos observadores no alcanza por sí solo: dos declaraciones favorables pueden seguir vigentes aunque se hayan emitido antes de la sospecha, así que falta ordenar las respuestas frente al aviso.</p>
+<div class="example" id="gris:renueva">
+<p><strong>Zona gris 4. Permisos que se renuevan solos.</strong></p>
+</div>
+<p>El plazo del ejemplo <a href="#debe:plazo">Debe ocurrir 4</a> supone permisos que no se renuevan. Si la autoridad los renueva mientras cree que el trabajador está en regla, el vencimiento deja de limitar nada. <em>Contexto, no prueba.</em> En un ensayo local con una renovación programada, el diseño sin observadores siguió escribiendo pasado el plazo original. Con oráculo u observadores callados, no. Posición propuesta: el modelo trata la renovación como una decisión de la autoridad con sus propias condiciones, y el plazo sin aviso se enuncia para cada política de renovación.</p>
+<div class="example" id="gris:rechazo">
+<p><strong>Zona gris 5. El mismo rechazo para dos historias distintas.</strong></p>
+</div>
+<p>Tras una respuesta perdida y una exclusión, el flujo durable recibe un rechazo. No puede saber si la escritura original se guardó. <em>Contexto, no prueba.</em> En ensayos locales el supervisor sí pudo distinguirlo por los recibos. Posición propuesta: el flujo nunca decide por su cuenta si hubo efecto. Lo decide el recibo.</p>
+<h2 id="límites-supuestos-alternativas-y-desacuerdos">Límites, supuestos, alternativas y desacuerdos</h2>
+<h3 id="lo-que-este-diseño-no-promete">Lo que este diseño no promete</h3>
+<ul>
+<li><p><strong>Detectar.</strong> Todo aviso y todo veredicto se toman como dados, correctos o no. El modelo dice qué hace la decisión con ellos.</p></li>
+<li><p><strong>Sobrevivir a la caída de quien decide.</strong> Si el control de datos cae en otras manos, quien lo controla decide. Si caen todas las partes, no queda garantía alguna: dos historias con registros idénticos pueden esconder resultados opuestos, y sin un testigo que sobreviva no se distinguen.</p></li>
+<li><p><strong>Deshacer.</strong> Un efecto guardado queda guardado. Algunos se pueden compensar con una entrada posterior. Los irreversibles, no.</p></li>
+<li><p><strong>Corregir a quien tiene permiso.</strong> Un trabajador que usa mal lo que tiene permitido es, para el control, un trabajador en regla.</p></li>
+<li><p><strong>Código correcto.</strong> Una prueba sobre el modelo no verifica el programa ni una instalación. Del modelo salen obligaciones para el código, que se cumplen o no aparte.</p></li>
+<li><p><strong>Criptografía.</strong> Se usa la establecida y se la toma como supuesto.</p></li>
+</ul>
+<h3 id="supuestos-candidatos">Supuestos candidatos</h3>
+<p>Son los que el modelo necesita enunciar. Están numerados para poder discutirlos de a uno. Ninguno está aprobado.</p>
+<ol>
+<li><p><strong>Control de datos fiel.</strong> Ejecuta la regla tal como está escrita y no hay otro camino a los datos.</p></li>
+<li><p><strong>Autoridad fiel.</strong> Emite y registra lo que debe. Una autoridad equivocada es un caso aparte, hoy sin cubrir.</p></li>
+<li><p><strong>Registro durable.</strong> Lo que el control y la autoridad guardan sobrevive a un reinicio.</p></li>
+<li><p><strong>Identidades.</strong> Nadie puede hacerse pasar por otro: certificados y canales establecidos.</p></li>
+<li><p><strong>Tiempo.</strong> Cada parte mide plazos con su propio reloj, que no retrocede. La seguridad no supone que los mensajes lleguen a tiempo: si no llegan, se rechaza. El progreso sí lo supone. Un reloj que se detiene tampoco retrocede, así que prometer un plazo en segundos reales exige además acotar cuánto puede atrasarse. Ese supuesto no está justificado todavía.</p></li>
+<li><p><strong>Personas.</strong> Quienes aprueban una readmisión son los que deben ser y son suficientes.</p></li>
+<li><p><strong>Independencia de los observadores.</strong> Que varios observadores fallen por separado es un supuesto sobre dónde corren y quién los administra. Ningún ensayo lo demostró: en todos compartieron máquina o administrador.</p></li>
+</ol>
+<h3 id="alternativas">Alternativas</h3>
+<p>No son excluyentes entre grupos. Dentro de cada grupo se comparan sin ganador anticipado, y para cada una está escrita la observación que la descartaría.</p>
+<p><strong>Cómo se decide.</strong></p>
+<ul>
+<li><p><em>Control actual.</em> Permiso vigente, revisado con la autoridad en cada acción sensible. Una fuente registrada puede excluir. Sin aviso, el acceso dura el plazo del permiso.</p></li>
+<li><p><em>Oráculo externo.</em> Además, hace falta una declaración favorable reciente de una parte aparte. Su silencio frena. Acorta el plazo sin aviso y agrega un punto único de parada.</p></li>
+<li><p><em>Varios observadores.</em> Hacen falta declaraciones recientes de una mayoría, y uno solo puede vetar. Tolera una caída. Cuesta más por operación y depende del supuesto de independencia.</p></li>
+</ul>
+<p><strong>Qué se corta.</strong></p>
+<ul>
+<li><p><em>Solo red.</em> Se cierran las conexiones del excluido. No frena una escritura directa a los datos.</p></li>
+<li><p><em>Solo datos.</em> El control rechaza sus acciones. Sus conexiones entrantes siguen abiertas.</p></li>
+<li><p><em>Ambos.</em> Cierra los dos caminos, con dos confirmaciones que esperar.</p></li>
+</ul>
+<p><strong>Otras dimensiones.</strong> Permisos fijos o renovables. Oráculo operado por un tercero o en una cuenta aislada propia. Readmisión por una persona o por varias. Acuerdo entre organizaciones como opción de gobierno posterior, nunca en el camino que revoca. Cómputo sobre datos cifrados como línea independiente, que no corta nada.</p>
+<h3 id="desacuerdos-y-dudas-del-equipo">Desacuerdos y dudas del equipo</h3>
+<p>Quedan escritos tal como están. No se resolvieron por conversación.</p>
+<ol>
+<li><p><strong>Si la escritura en curso es una falla o un residuo.</strong> Una parte del equipo la trata como riesgo residual declarado. La revisión crítica sostiene que «aislamiento confirmado» sugiere al lector que nada más se guardará, y discrepa con dar por inevitable que una garantía más fuerte frene al trabajador sano: bastaría esperar solo las operaciones del nodo excluido, o comprobar la exclusión al guardar. Ninguna de las dos alternativas está demostrada.</p></li>
+<li><p><strong>Si el plazo sin aviso del control actual es real.</strong> Se midió con permisos que no se renuevan. El piloto no tiene renovación ordinaria, así que el criterio que descartaría al control actual no se puede cerrar con lo construido.</p></li>
+<li><p><strong>Si los tres observadores quedaron descartados.</strong> Con dos equipos, su demora superó por mucho el presupuesto propuesto. Pero dos de los tres compartían máquina y el presupuesto lo propusimos nosotros. Eso puede descartar esa instalación y no el diseño.</p></li>
+<li><p><strong>Si sumar el corte de red vale la pena.</strong> Fue lo único que cerró los dos caminos. En las escrituras en curso no fue mejor que solo datos.</p></li>
+<li><p><strong>Si hay algo nuevo.</strong> Varias piezas tienen antecedentes conocidos: permisos cortos, revisión fresca, rechazo ante la duda, testigos con mayoría. La hipótesis de aporte es la combinación con un flujo durable que nunca es autoridad, y su especificación verificada. La revisión de bibliografía puede desmentirla.</p></li>
+<li><p><strong>Cuánto del modelo actual sirve.</strong> Los modelos existentes se escribieron junto con el piloto y por partes. Cada pieza cumple su contrato, y eso no demuestra la composición del sistema entero. Falta decidir si la especificación los unifica o empieza de un modelo nuevo.</p></li>
+<li><p><strong>Qué se puede concluir cuando se agotan los intentos.</strong> Si el último intento se consume justo antes de que vuelva la autoridad, el encargo puede quedar sin terminar y sin nadie que lo retome. Falta decidir quién lo reconcilia. Mientras tanto no prometemos que el trabajo legítimo termine, solo que puede terminar.</p></li>
+</ol>
+<h2 id="sec:modelo">Qué cambia cuando el control excluye a un nodo</h2>
+<p><strong>Decisión propuesta.</strong> Confirmar el corte significa que el control de datos ya registró la exclusión. Desde ese paso rechaza nuevas autorizaciones del nodo hasta su readmisión. Una escritura autorizada antes puede guardarse incluso después del corte. Si se quiere prohibir también eso, hay que cambiar la regla de persistencia o el significado de la confirmación.</p>
+<h3 id="qué-observa-el-control-y-de-quién-se-fía">Qué observa el control y de quién se fía</h3>
+<p>El adversario puede dirigir a todos los trabajadores, elegir cuándo piden algo, repetir solicitudes, cambiar los datos que presentan o callar. También admitimos mensajes tardíos o ausentes e informes equivocados en ambos sentidos. Una pérdida real puede no producir ningún aviso. El control decide con lo que recibe y con sus registros, sin conocer la intención real.</p>
+<p>Suponemos que el único camino de escritura pasa por un control fiel, que el almacén respeta sus decisiones y conserva juntos el efecto y su recibo, y que la autoridad informa la vigencia real al consultar. Una admisión vincula la solicitud original aprobada con una referencia que los trabajadores no pueden inventar ni reasignar. Suponemos identidad, integridad y autenticación mediante bibliotecas establecidas. Un administrador con poder sobre esas raíces queda fuera del supuesto, aunque opere desde otra máquina. No se supone independencia estadística entre los observadores.</p>
+<h3 id="una-acción-vista-paso-a-paso">Una acción vista paso a paso</h3>
+<p>Fijamos un nodo, una solicitud original y una clave que identifica su efecto. El estado inicial es nodo habilitado y acción libre. El control conserva dos datos distintos. El nodo está habilitado o excluido. La acción está libre, pendiente de guardarse o registrada con recibo. La relación de pasos sigue el esquema de familias inductivas de Lean [<a href="#fuente-leaninductive">3</a>]. Cada fila describe un paso indivisible del modelo. Lo que la fila no cambia se conserva.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paso</th>
+<th style="text-align: left;">Condición y cambio de estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Emitir un aviso</td>
+<td style="text-align: left;">El aviso puede estar en camino. Por sí solo deja intacto el estado del control.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Excluir</td>
+<td style="text-align: left;">El control registra el corte del nodo. Conserva la fase de la acción.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Readmitir</td>
+<td style="text-align: left;">Una aprobación independiente permite pasar de excluido a habilitado. Se presupone la aprobación. Queda por definir cómo exigirla a varias personas.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autorizar</td>
+<td style="text-align: left;">Con nodo habilitado, acción libre y comprobación favorable, reserva la acción y la deja pendiente.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Guardar</td>
+<td style="text-align: left;">Solo una acción pendiente pasa a registrada. Se guarda su efecto con el recibo, incluso si el nodo ya quedó excluido.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Devolver recibo</td>
+<td style="text-align: left;">Con nodo habilitado, acción registrada y nueva comprobación favorable, entrega el recibo sin crear otro efecto.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Esperar</td>
+<td style="text-align: left;">El estado se conserva. Una respuesta perdida puede representarse por una espera. La vista del cliente queda fuera de estos dos datos.</td>
+</tr>
+</tbody>
+</table>
+<p>El registro local hace efectivo el corte. El supervisor puede perder el acuse y seguir sin saber si ocurrió. El modelo no convierte esa incertidumbre en permiso. Suponemos un único control lógico que recupera exclusión y recibos antes de volver a autorizar. Varias réplicas y una recuperación parcial quedan <span class="smallcaps">pendiente</span> de prueba. Sin una cota de comunicación tampoco hay un plazo garantizado entre emitir el aviso y registrar el corte.</p>
+<p>Una comprobación favorable exige admisión original intacta y vigente, cupo, identidad y alcance correctos, permiso vigente y consulta actual a la autoridad sin revocación. Se aplica también al reintento. El flujo durable puede volver a pedir el trabajo, pero su memoria no satisface estos requisitos.</p>
+<h3 id="tiempo-y-declaraciones">Tiempo y declaraciones</h3>
+<p>El control básico usa esa comprobación. El oráculo externo añade una declaración favorable vigente. Con tres observadores se exigen dos declaraciones favorables vigentes de fuentes distintas y ningún veto recibido. La sospecha solo almacenada en una fuente incomunicada no es todavía un veto observado. La transición de exclusión representa su registro en el control. El transporte y la vinculación entre ambos pasos quedan <span class="smallcaps">pendiente</span> de formalización.</p>
+<p>Para cada decisión usamos un reloj de confianza en milisegundos. El inicio del permiso se incluye y su vencimiento se excluye. Una declaración cuenta si su antigüedad efectiva, incluida la demora de transporte, es al menos cero y menor que 2 000 milisegundos. Es un parámetro del modelo provisional. Volver a pedir el mismo permiso conserva su vencimiento. La renovación por la autoridad se estudia como otro dato de entrada. Falta justificar la medición de edad entre relojes reales y su evolución entre intentos.</p>
+<h2 id="sec:garantias">Qué debe quedar impedido y qué podría terminar</h2>
+<h3 id="seguridad-incluso-si-el-trabajo-se-detiene">Seguridad incluso si el trabajo se detiene</h3>
+<p><strong>Corte.</strong> En cualquier secuencia finita que parte de un nodo excluido y carece de readmisión, ese nodo sigue excluido. No hay paso que le autorice otra escritura ni le entregue un recibo. Se demuestra recorriendo los pasos posibles. Guardar lo autorizado antes conserva la exclusión.</p>
+<p><strong>A lo sumo un efecto.</strong> Para la misma clave, cada paso de guardar consume la única oportunidad de pasar a registrada. Ningún paso vuelve a dejar libre esa clave. La propiedad depende de conservar esa identidad y el recibo. No cubre dos claves distintas para la misma intención comercial.</p>
+<p><strong>Contraejemplo a un corte más fuerte.</strong> En cada diseño existe una historia válida en la que se emite un aviso, el control autoriza una escritura, luego excluye al nodo y finalmente guarda la escritura. El estado final conserva tanto el recibo como la exclusión. Esperar a que se resuelvan las acciones pendientes antes de confirmar, o volver a validar en el mismo paso que guarda, son alternativas <span class="smallcaps">pendiente</span> de decisión y prueba. No se deduce cuánto costarían al trabajo sano.</p>
+<h3 id="progreso-bajo-condiciones-explícitas">Progreso bajo condiciones explícitas</h3>
+<p><strong>Posibilidad comprobada.</strong> Para una acción libre con nodo habilitado y una solicitud que satisface todas las comprobaciones, hay un camino de dos pasos hasta el recibo almacenado. También es posible esperar cualquier cantidad finita de pasos. La existencia del camino no obliga a recorrerlo.</p>
+<p><strong>Objetivo de progreso, <span class="smallcaps">pendiente</span>.</strong> Si desde algún momento hay un trabajador habilitado que sigue solicitando la misma acción, y se mantienen la admisión, el cupo, permisos válidos, respuestas suficientes y el acceso a la autoridad y al almacén, queremos que la acción termine registrada. Habría que exigir trato justo para cada paso que siga habilitado, de modo que ni la autorización ni la persistencia se posterguen para siempre. Recibir la respuesta exige además que exista un canal que finalmente la entregue. Quedan por modelar ejecuciones infinitas y fallos durante una reserva. No hay plazo de finalización demostrado.</p>
+<h2 id="sec:trazas">Seis historias de fallo</h2>
+<p>Una exclusión puede frenar un reintento aunque el primer intento ya haya dejado su efecto. Para distinguirlos seguimos una sola acción. Las flechas indican orden, sin fijar demoras. Dos ramas muestran alternativas. Son casos construidos a partir del modelo de la sección <a href="#sec:modelo">5</a>. La sección <a href="#sec:respaldo">10</a> delimita qué se demostró en cada caso.</p>
+<h3 id="cuando-se-pierde-hasta-el-último-testigo">Cuando se pierde hasta el último testigo</h3>
+<p>Si todos los trabajadores dejan de ser confiables, el control y el almacén todavía pueden imponer una prohibición. Quitamos ahora también esa confianza. Nadie conserva una copia independiente de lo ocurrido.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSIwIDAgNDc0IDEzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5TaW4gdGVzdGlnbyBpbmRlcGVuZGllbnRlPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPkxhIGFjY2nDs24gZXN0w6EgcHJvaGliaWRhLiBDb24gbyBzaW4gZXNjcml0dXJhLCBlbCBtaXNtbyByZWdpc3RybyBwdWVkZSBkZWNpciBxdWUgZnVlIHJlY2hhemFkYS48L2Rlc2M+CjxyZWN0IHg9IjAuMCIgeT0iMzgiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiMxNjM2NTMiLz4KPHRleHQgeD0iNjkuMCIgeT0iNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+QWNjacOzbjwvdGV4dD4KPHRleHQgeD0iNjkuMCIgeT0iODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZmZmZiI+cHJvaGliaWRhPC90ZXh0Pgo8cGF0aCBkPSJNMTQwLjAgNjYgSDE1MS4wIFYzMyBIMTY0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC4wIDY2IEgxNTEuMCBWOTkgSDE2NC4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2OC4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZTFmNWVlIi8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDc1NzRjIj5TaW4gZWZlY3RvPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA3NTc0YyI+c2UgcmVzcGV0YTwvdGV4dD4KPHJlY3QgeD0iMTY4LjAiIHk9IjcxIiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZmZmMGRiIi8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjODkzZDBlIj5Db24gZWZlY3RvPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM4OTNkMGUiPnNlIGluY3VtcGxlPC90ZXh0Pgo8cGF0aCBkPSJNMzA4LjAgMzMgSDMxOS4wIFY2NiBIMzMyLjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTMwOC4wIDk5IEgzMTkuMCBWNjYgSDMzMi4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjMzNi4wIiB5PSIzOCIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2VlZjNmOSIvPgo8dGV4dCB4PSI0MDUuMCIgeT0iNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM4NTY3NCI+SW5mb3JtZTwvdGV4dD4KPHRleHQgeD0iNDA1LjAiIHk9IjgzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzODU2NzQiPsKrUmVjaGF6YWRhwrs8L3RleHQ+Cjwvc3ZnPgo=" alt=""><figcaption>La acción está prohibida. Con o sin escritura, el mismo registro puede decir que fue rechazada.</figcaption></figure>
+<p><strong>Límite de la garantía.</strong> Una misma acción prohibida puede quedar sin efecto o guardarse y, en ambas historias, el lector recibe el mismo informe de rechazo. Cualquier veredicto binario basado solo en ese informe falla en una historia. Estas dos historias se comparan fuera del supuesto de almacén fiel que se usa en los cinco casos siguientes.</p>
+<h3 id="un-observador-deja-de-responder">Un observador deja de responder</h3>
+<p>El nodo está habilitado y la solicitud satisface el control básico. Una fuente calla. El control mira qué declaraciones vigentes recibió para esta decisión.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSIwIDAgNDc0IDEzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5VbmEgZnVlbnRlIGNhbGxhPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPkNvbiBkb3MgaW5mb3JtZXMgZmF2b3JhYmxlcyB2aWdlbnRlcyB5IHNpbiB2ZXRvIHNlIHB1ZWRlIGF1dG9yaXphci4gU2luIGVsIMO6bmljbyBpbmZvcm1lIG9ibGlnYXRvcmlvLCBzZSByZWNoYXphIGVsIGludGVudG8uPC9kZXNjPgo8cmVjdCB4PSIwLjAiIHk9IjM4IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjMTYzNjUzIi8+Cjx0ZXh0IHg9IjY5LjAiIHk9IjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlVuYSBmdWVudGU8L3RleHQ+Cjx0ZXh0IHg9IjY5LjAiIHk9IjgzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNmZmZmZmYiPmNhbGxhPC90ZXh0Pgo8cGF0aCBkPSJNMTQwLjAgNjYgSDE1MS4wIFYzMyBIMTY0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC4wIDY2IEgxNTEuMCBWOTkgSDE2NC4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2OC4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZWVmM2Y5Ii8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzg1Njc0Ij5Eb3MgZGUgdHJlczwvdGV4dD4KPHRleHQgeD0iMjM3LjAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzODU2NzQiPmEgZmF2b3I8L3RleHQ+CjxyZWN0IHg9IjE2OC4wIiB5PSI3MSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2VlZjNmOSIvPgo8dGV4dCB4PSIyMzcuMCIgeT0iOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM4NTY3NCI+T3LDoWN1bG88L3RleHQ+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIxMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzM4NTY3NCI+c2luIHJlc3B1ZXN0YTwvdGV4dD4KPHBhdGggZD0iTTMwOC4wIDMzIEgzMTkuMCBWMzMgSDMzMi4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0zMDguMCA5OSBIMzE5LjAgVjk5IEgzMzIuMCBtLTUgLTUgbDUgNSAtNSA1IiBzdHJva2U9IiMzNTU5NzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIzMzYuMCIgeT0iNSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2UxZjVlZSIvPgo8dGV4dCB4PSI0MDUuMCIgeT0iMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA3NTc0YyI+U2UgcHVlZGU8L3RleHQ+Cjx0ZXh0IHg9IjQwNS4wIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc1NzRjIj5hdXRvcml6YXI8L3RleHQ+CjxyZWN0IHg9IjMzNi4wIiB5PSI3MSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2ZmZjBkYiIvPgo8dGV4dCB4PSI0MDUuMCIgeT0iOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzg5M2QwZSI+U2UgcmVjaGF6YTwvdGV4dD4KPHRleHQgeD0iNDA1LjAiIHk9IjExNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjODkzZDBlIj5lbCBpbnRlbnRvPC90ZXh0Pgo8L3N2Zz4K" alt=""><figcaption>Con dos informes favorables vigentes y sin veto se puede autorizar. Sin el único informe obligatorio, se rechaza el intento.</figcaption></figure>
+<p><strong>Disponibilidad y veto</strong> (<a href="#debe:silencio">Debe ocurrir 5</a>, <a href="#gris:veto">Zona gris 3</a>). Con tres fuentes, dos respuestas favorables vigentes y ningún veto recibido permiten autorizar. Con un único oráculo en silencio, se rechaza el intento y la acción sigue libre. El silencio por sí solo no excluye al nodo. Si la fuente ausente guardaba una sospecha, esta no figura entre las respuestas. Garantizar su entrega queda <span class="smallcaps">pendiente</span>.</p>
+<h3 id="el-oráculo-se-equivoca-a-favor-del-trabajador">El oráculo se equivoca a favor del trabajador</h3>
+<p>Un trabajador ya está comprometido. El control aún no registró una exclusión. El oráculo declara que todo está en orden. Mantenemos vigente esa declaración y cambiamos solo el vencimiento del permiso.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSIwIDAgNDc0IDEzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5FbCBtaXNtbyBpbmZvcm1lIGVycsOzbmVvPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPkVsIG9yw6FjdWxvIHNlIGVxdWl2b2NhLiBFbCBwZXJtaXNvIHZpZ2VudGUgcHVlZGUgdXNhcnNlIHNpIGxvcyBkZW3DoXMgcmVxdWlzaXRvcyBzZSBjdW1wbGVuLiBFbCB2ZW5jaWRvIHNlIHJlY2hhemEuPC9kZXNjPgo8cmVjdCB4PSIwLjAiIHk9IjUiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiMxNjM2NTMiLz4KPHRleHQgeD0iNjkuMCIgeT0iMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+RmFsc28gYXZpc288L3RleHQ+Cjx0ZXh0IHg9IjY5LjAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNmZmZmZmYiPmZhdm9yYWJsZTwvdGV4dD4KPHJlY3QgeD0iMC4wIiB5PSI3MSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iIzE2MzY1MyIvPgo8dGV4dCB4PSI2OS4wIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5FbCBvcsOhY3VsbzwvdGV4dD4KPHRleHQgeD0iNjkuMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNmZmZmZmYiPnNlIGVxdWl2b2NhPC90ZXh0Pgo8cGF0aCBkPSJNMTQwLjAgMzMgSDE1MS4wIFYzMyBIMTY0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC4wIDk5IEgxNTEuMCBWOTkgSDE2NC4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2OC4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZWVmM2Y5Ii8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzg1Njc0Ij5QZXJtaXNvPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzM4NTY3NCI+dmlnZW50ZTwvdGV4dD4KPHJlY3QgeD0iMTY4LjAiIHk9IjcxIiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZWVmM2Y5Ii8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzg1Njc0Ij5QZXJtaXNvPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzODU2NzQiPnZlbmNpZG88L3RleHQ+CjxwYXRoIGQ9Ik0zMDguMCAzMyBIMzE5LjAgVjMzIEgzMzIuMCBtLTUgLTUgbDUgNSAtNSA1IiBzdHJva2U9IiMzNTU5NzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMzA4LjAgOTkgSDMxOS4wIFY5OSBIMzMyLjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMzM2LjAiIHk9IjUiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiNlMWY1ZWUiLz4KPHRleHQgeD0iNDA1LjAiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNzU3NGMiPlNlIHB1ZWRlPC90ZXh0Pgo8dGV4dCB4PSI0MDUuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA3NTc0YyI+YXV0b3JpemFyPC90ZXh0Pgo8cmVjdCB4PSIzMzYuMCIgeT0iNzEiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiNmZmYwZGIiLz4KPHRleHQgeD0iNDA1LjAiIHk9Ijk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM4OTNkMGUiPlNlIGRlYmU8L3RleHQ+Cjx0ZXh0IHg9IjQwNS4wIiB5PSIxMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzg5M2QwZSI+cmVjaGF6YXI8L3RleHQ+Cjwvc3ZnPgo=" alt=""><figcaption>El oráculo se equivoca. El permiso vigente puede usarse si los demás requisitos se cumplen. El vencido se rechaza.</figcaption></figure>
+<p><strong>Límite del permiso</strong> (<a href="#nunca:favorable">Nunca debe ocurrir 5</a>). Con los demás requisitos satisfechos, el trabajador puede usar el permiso vigente pese al error. Si el permiso vence justo al decidir, el control rechaza la acción. Una declaración favorable conserva el límite del control básico. La intención del trabajador queda fuera de lo que el control sabe.</p>
+<h3 id="el-control-excluye-al-nodo-con-una-escritura-pendiente">El control excluye al nodo con una escritura pendiente</h3>
+<p>Se emite el aviso. Antes de registrarlo, el control comprueba la solicitud y la autoriza. Registra entonces la exclusión. Por último el almacén guarda la escritura con su recibo.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iNjYiIHZpZXdCb3g9IjAgMCA0NzQgNjYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KPHRpdGxlIGlkPSJ0aXRsZSI+UGVyc2lzdGVuY2lhIHBvc3RlcmlvciBhbCBjb3J0ZTwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5UcmFzIGVsIGF2aXNvIHNlIGF1dG9yaXphIHVuYSBhY2Npw7NuLiBMYSBleGNsdXNpw7NuIGxhIGRlamEgcGVuZGllbnRlLiBQdWVkZSBndWFyZGFyc2UgY29uIGVsIG5vZG8gZXhjbHVpZG8uPC9kZXNjPgo8cmVjdCB4PSIwLjAiIHk9IjUiIHdpZHRoPSI5Ni4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2VlZjNmOSIvPgo8dGV4dCB4PSI0OC4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzg1Njc0Ij5BdmlzYXI8L3RleHQ+Cjx0ZXh0IHg9IjQ4LjAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzODU2NzQiPmxpYnJlPC90ZXh0Pgo8cGF0aCBkPSJNOTguMCAzMyBIMTA5LjAgVjMzIEgxMjIuMCBtLTUgLTUgbDUgNSAtNSA1IiBzdHJva2U9IiMzNTU5NzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxMjYuMCIgeT0iNSIgd2lkdGg9Ijk2LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjMTYzNjUzIi8+Cjx0ZXh0IHg9IjE3NC4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5BdXRvcml6YXI8L3RleHQ+Cjx0ZXh0IHg9IjE3NC4wIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjZmZmZmZmIj5wZW5kaWVudGU8L3RleHQ+CjxwYXRoIGQ9Ik0yMjQuMCAzMyBIMjM1LjAgVjMzIEgyNDguMCBtLTUgLTUgbDUgNSAtNSA1IiBzdHJva2U9IiMzNTU5NzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIyNTIuMCIgeT0iNSIgd2lkdGg9Ijk2LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZmZmMGRiIi8+Cjx0ZXh0IHg9IjMwMC4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjODkzZDBlIj5FeGNsdWlyPC90ZXh0Pgo8dGV4dCB4PSIzMDAuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzg5M2QwZSI+cGVuZGllbnRlPC90ZXh0Pgo8cGF0aCBkPSJNMzUwLjAgMzMgSDM2MS4wIFYzMyBIMzc0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMzc4LjAiIHk9IjUiIHdpZHRoPSI5Ni4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2UxZjVlZSIvPgo8dGV4dCB4PSI0MjYuMCIgeT0iMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA3NTc0YyI+R3VhcmRhcjwvdGV4dD4KPHRleHQgeD0iNDI2LjAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwNzU3NGMiPnJlZ2lzdHJhZGE8L3RleHQ+Cjwvc3ZnPgo=" alt=""><figcaption>Tras el aviso se autoriza una acción. La exclusión la deja pendiente. Puede guardarse con el nodo excluido.</figcaption></figure>
+<p><strong>Corte</strong> (<a href="#gris:curso">Zona gris 1</a>, <a href="#nunca:posterior">Nunca debe ocurrir 2</a>). Este orden es posible en los tres diseños. El nodo sigue excluido y la acción queda registrada. Hasta la readmisión se impiden nuevas autorizaciones y la devolución del recibo al nodo. Prohibir además que se guarde lo ya autorizado exigiría otra regla. Queda <span class="smallcaps">pendiente</span> decidir qué debe confirmar el corte.</p>
+<h3 id="se-pierde-la-respuesta-y-luego-se-rechaza-el-reintento">Se pierde la respuesta y luego se rechaza el reintento</h3>
+<p>En un caso el trabajador se detiene antes del envío. En el otro, el control autoriza, el almacén guarda y la respuesta se pierde. En ambos, el control excluye al nodo antes de que este reintente.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSIwIDAgNDc0IDEzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5Eb3MgaGlzdG9yaWFzIHZpc3RhcyBwb3IgZWwgZmx1am88L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+RW4gdW5hIGhpc3RvcmlhIG5vIHNlIGVudsOtYSBsYSBlc2NyaXR1cmEgeSBlbiBvdHJhIHNlIHBpZXJkZSBsYSByZXNwdWVzdGEgdHJhcyBndWFyZGFyLiBFbiBhbWJhcyBlbCBub2RvIHF1ZWRhIGV4Y2x1aWRvIHkgc2UgcmVjaGF6YSBlbCByZWludGVudG8uPC9kZXNjPgo8cmVjdCB4PSIwLjAiIHk9IjUiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiNlZWYzZjkiLz4KPHRleHQgeD0iNjkuMCIgeT0iMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM4NTY3NCI+U2luIGVudsOtbzwvdGV4dD4KPHRleHQgeD0iNjkuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzM4NTY3NCI+YWNjacOzbiBsaWJyZTwvdGV4dD4KPHJlY3QgeD0iMC4wIiB5PSI3MSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2UxZjVlZSIvPgo8dGV4dCB4PSI2OS4wIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDc1NzRjIj5TZSBndWFyZGE8L3RleHQ+Cjx0ZXh0IHg9IjY5LjAiIHk9IjExNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc1NzRjIj5zaW4gcmVzcHVlc3RhPC90ZXh0Pgo8cGF0aCBkPSJNMTQwLjAgMzMgSDE1MS4wIFYzMyBIMTY0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC4wIDk5IEgxNTEuMCBWOTkgSDE2NC4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2OC4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZmZmMGRiIi8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjODkzZDBlIj5TZSBleGNsdXllPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzg5M2QwZSI+c2luIHJlY2libzwvdGV4dD4KPHJlY3QgeD0iMTY4LjAiIHk9IjcxIiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZmZmMGRiIi8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjODkzZDBlIj5TZSBleGNsdXllPC90ZXh0Pgo8dGV4dCB4PSIyMzcuMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM4OTNkMGUiPmNvbiByZWNpYm88L3RleHQ+CjxwYXRoIGQ9Ik0zMDguMCAzMyBIMzE5LjAgVjY2IEgzMzIuMCBtLTUgLTUgbDUgNSAtNSA1IiBzdHJva2U9IiMzNTU5NzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMzA4LjAgOTkgSDMxOS4wIFY2NiBIMzMyLjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMzM2LjAiIHk9IjM4IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjMTYzNjUzIi8+Cjx0ZXh0IHg9IjQwNS4wIiB5PSI2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5SZWludGVudG88L3RleHQ+Cjx0ZXh0IHg9IjQwNS4wIiB5PSI4MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjZmZmZmZmIj5yZWNoYXphZG88L3RleHQ+Cjwvc3ZnPgo=" alt=""><figcaption>En una historia no se envía la escritura y en otra se pierde la respuesta tras guardar. En ambas el nodo queda excluido y se rechaza el reintento.</figcaption></figure>
+<p><strong>Qué sabe el flujo</strong> (<a href="#gris:rechazo">Zona gris 5</a>, <a href="#debe:recibo">Debe ocurrir 8</a>). El rechazo del reintento es compatible con cero o un efecto previo. Solo en el segundo caso queda recibo. Sigue <span class="smallcaps">pendiente</span> modelar la vista del flujo y el acceso del supervisor al registro completo.</p>
+<h3 id="vuelve-la-autoridad-y-el-flujo-retoma-el-pedido">Vuelve la autoridad y el flujo retoma el pedido</h3>
+<p>Sin autoridad, el control rechaza tanto una nueva escritura como la entrega del recibo (<a href="#debe:sinautoridad">Debe ocurrir 6</a>). Al volver la conexión, un nodo habilitado reintenta con la misma clave. El control comprueba todo de nuevo. Si se retiró la admisión, rechaza el pedido. Si sigue todo en regla, hay dos caminos.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzQiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSIwIDAgNDc0IDEzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj5Wb2x2ZXIgYSBjb21wcm9iYXIgbGEgbWlzbWEgYWNjacOzbjwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5WdWVsdmUgbGEgYXV0b3JpZGFkLiBTaSBzaWd1ZSBhZG1pdGlkYSB5IHNlIGN1bXBsZW4gbG9zIGRlbcOhcyByZXF1aXNpdG9zLCBsYSBhY2Npw7NuIHB1ZWRlIHJlZ2lzdHJhcnNlIHBvciBwcmltZXJhIHZleiBvIGRldm9sdmVyIGVsIHJlY2libyBwcmV2aW8uPC9kZXNjPgo8cmVjdCB4PSIwLjAiIHk9IjM4IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjMTYzNjUzIi8+Cjx0ZXh0IHg9IjY5LjAiIHk9IjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlZ1ZWx2ZSBsYTwvdGV4dD4KPHRleHQgeD0iNjkuMCIgeT0iODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZmZmZiI+YXV0b3JpZGFkPC90ZXh0Pgo8cGF0aCBkPSJNMTQwLjAgNjYgSDE1MS4wIFYzMyBIMTY0LjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE0MC4wIDY2IEgxNTEuMCBWOTkgSDE2NC4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2OC4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZWVmM2Y5Ii8+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzg1Njc0Ij5MaWJyZTwvdGV4dD4KPHRleHQgeD0iMjM3LjAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzODU2NzQiPnNlIGF1dG9yaXphPC90ZXh0Pgo8cmVjdCB4PSIxNjguMCIgeT0iNzEiIHdpZHRoPSIxMzguMCIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiNlZWYzZjkiLz4KPHRleHQgeD0iMjM3LjAiIHk9Ijk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzODU2NzQiPlJlZ2lzdHJhZGE8L3RleHQ+Cjx0ZXh0IHg9IjIzNy4wIiB5PSIxMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzM4NTY3NCI+c2UgY29tcHJ1ZWJhPC90ZXh0Pgo8cGF0aCBkPSJNMzA4LjAgMzMgSDMxOS4wIFYzMyBIMzMyLjAgbS01IC01IGw1IDUgLTUgNSIgc3Ryb2tlPSIjMzU1OTc0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTMwOC4wIDk5IEgzMTkuMCBWOTkgSDMzMi4wIG0tNSAtNSBsNSA1IC01IDUiIHN0cm9rZT0iIzM1NTk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjMzNi4wIiB5PSI1IiB3aWR0aD0iMTM4LjAiIGhlaWdodD0iNTYiIHJ4PSI3IiBmaWxsPSIjZTFmNWVlIi8+Cjx0ZXh0IHg9IjQwNS4wIiB5PSIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDc1NzRjIj5TZSBndWFyZGE8L3RleHQ+Cjx0ZXh0IHg9IjQwNS4wIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc1NzRjIj5wb3IgcHJpbWVyYSB2ZXo8L3RleHQ+CjxyZWN0IHg9IjMzNi4wIiB5PSI3MSIgd2lkdGg9IjEzOC4wIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iI2UxZjVlZSIvPgo8dGV4dCB4PSI0MDUuMCIgeT0iOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA3NTc0YyI+U2UgZGV2dWVsdmU8L3RleHQ+Cjx0ZXh0IHg9IjQwNS4wIiB5PSIxMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA3NTc0YyI+ZWwgcmVjaWJvIHByZXZpbzwvdGV4dD4KPC9zdmc+Cg==" alt=""><figcaption>Vuelve la autoridad. Si sigue admitida y se cumplen los demás requisitos, la acción puede registrarse por primera vez o devolver el recibo previo.</figcaption></figure>
+<p><strong>Seguridad</strong> (<a href="#nunca:memoria">Nunca debe ocurrir 4</a>, <a href="#nunca:doble">Nunca debe ocurrir 3</a>). Si la acción está libre, se autoriza y se guarda una vez. Si ya está registrada, se devuelve el recibo sin otro efecto. Una reserva pendiente no entra en ninguna rama. Cómo resolverla tras una caída queda <span class="smallcaps">pendiente</span>.</p>
+<p><strong>Progreso</strong> (<a href="#debe:recupera">Debe ocurrir 7</a>). Si todos callan, la acción libre puede seguir libre. Queda <span class="smallcaps">pendiente</span> demostrar que, con un ejecutor que coopera, condiciones estables y trato justo, la acción termina. Para que el flujo se entere, además debe llegar la respuesta.</p>
+<h2 id="sec:refinamiento">Del modelo a una escritura concreta</h2>
+<p><strong>¿Cuándo queda autorizada una escritura?</strong> Supongamos que la autoridad confirma un permiso y, mientras viaja su respuesta, el control de datos registra la exclusión del nodo. En la propuesta inicial el control debe rechazar la escritura aunque reciba después esa respuesta favorable. Cambiemos el orden. Si el control ya había autorizado la escritura al recibir la exclusión, puede terminar de guardarla (caso <a href="#gris:curso">Zona gris 1</a>). Exigir que tampoco aparezcan efectos pendientes después del acuse obligaría a esperar su resolución antes de confirmar el corte, o a hacer que la comprobación final y la escritura sean indivisibles frente a la exclusión. Una nueva consulta seguida de una espera deja abierta la misma pregunta.</p>
+<h3 id="qué-habría-que-demostrar">Qué habría que demostrar</h3>
+<p><strong>Refinamiento.</strong> La correspondencia con Rust está <span class="smallcaps">pendiente</span>. Refinar significa explicar cada ejecución del programa mediante una historia permitida por el modelo. Siguiendo la idea de Abadi y Lamport [<a href="#fuente-abadilamport">1</a>], proponemos relacionar los estados por acción lógica y nodo. Al iniciar y al recuperar el servicio, los recibos y las exclusiones duraderas deben coincidir con el estado abstracto correspondiente. Un reinicio con datos previos no equivale a empezar con una historia vacía.</p>
+<p>Para cada paso concreto habría que exhibir una secuencia permitida que conserve esa relación y el orden de los hechos observables. La secuencia puede ser vacía si nada relevante cambia. Copiar bytes en memoria podría cumplir esa condición. En cambio, si cada paso interno conserva el estado visible, todavía hay que descartar que se repita para siempre sin avanzar. Cada efecto debe corresponder a una autorización del mismo intento, para el mismo contenido y alcance. Un reintento conserva la identidad de la acción y necesita su propia decisión.</p>
+<h3 id="dónde-buscar-esa-correspondencia-en-un-programa">Dónde buscar esa correspondencia en un programa</h3>
+<p><em>Apartado omitido en la edición pública porque describe un piloto privado.</em> Propone tres correspondencias, para el corte, la autorización y el efecto. Las tres siguen <span class="smallcaps">pendiente</span>.</p>
+<h3 id="qué-se-derivaría-después-de-la-aprobación">Qué se derivaría después de la aprobación</h3>
+<p><strong>Seguridad.</strong> De cada condición de autorización se obtendrían dos trazas que difieran sólo en esa condición. Por ejemplo, con las demás condiciones satisfechas, la última respuesta necesaria se evaluaría justo antes del vencimiento y en el límite exacto. Se compararían las decisiones permitidas y los recibos. También se intercalaría el corte antes y después de autorizar, y una interrupción antes de guardar y otra tras guardar sin responder. Un segundo efecto de la misma acción refutaría la unicidad (caso <a href="#nunca:doble">Nunca debe ocurrir 3</a>). Un rechazo del reintento por sí solo deja abierta la suerte del primer intento (caso <a href="#gris:rechazo">Zona gris 5</a>).</p>
+<p><strong>Progreso.</strong> Habría que demostrar por separado que el trabajo legítimo termina si el servicio se estabiliza, los permisos y avisos siguen vigentes, queda cupo y tanto los intentos como la base de datos reciben tiempo para avanzar. Debe precisarse quién vuelve a intentarlo. Un despertar manual introduce una condición adicional. Sin ella, esperar indefinidamente podría ser compatible con todas las restricciones de seguridad.</p>
+<p><strong>Medición futura.</strong> Con la misma carga y el mismo reloj por comparación, se mediría el tiempo desde el aviso hasta la confirmación del corte y, por separado, desde la recuperación de las condiciones hasta el primer recibo disponible. Se informarían los trabajos completados sobre los ofrecidos, los pendientes al final del plazo y los efectos sin respuesta. Las pruebas buscarían contraejemplos y las mediciones cuantificarían costos. Ninguna de ellas demostraría el refinamiento. Las pruebas en Lean sobre el modelo tampoco verifican Rust ni un despliegue real.</p>
+<h2 id="trabajo-relacionado-y-alcance-del-posible-aporte">Trabajo relacionado y alcance del posible aporte</h2>
+<p><strong>¿Qué tendría que aportar esta especificación?</strong> La revocación distribuida, la intersección de grupos de respuesta y los recibos duraderos tienen antecedentes. Nuestra hipótesis de trabajo es que vale la pena especificar juntos tres hechos que pueden ocurrir en momentos distintos. Un observador registra una sospecha, el control confirma la exclusión y el almacenamiento hace visible una escritura. El caso que distingue las alternativas es el de la escritura ya autorizada del ejemplo <a href="#gris:curso">Zona gris 1</a>. La novedad de esa combinación está <span class="smallcaps">pendiente</span>. Esta revisión dirigida cubre antecedentes de cada pieza. Queda por buscar una especificación que cubra la misma historia completa, incluida la readmisión, bajo los mismos supuestos de confianza.</p>
+<h3 id="qué-significa-retirar-un-permiso">Qué significa retirar un permiso</h3>
+<p>Chaudhuri y Abadi estudian un permiso que un servidor entrega y un disco comprueba después. Comparan comunicar la revocación a los discos con aceptar una demora acotada hasta que caduque el permiso [<a href="#fuente-chaudhuri2006">5</a>]. En Zanzibar, Pang y sus coautores describen el riesgo de mostrar contenido nuevo a quien ya perdió acceso si se consulta una versión antigua de los permisos [<a href="#fuente-pang2019">8</a>]. Para nuestro borrador son dos preguntas distintas. ¿Cuándo deja de servir una autorización anterior? ¿Qué cambio debe haber visto el control antes de decidir sobre una acción nueva? Un plazo por sí solo deja abierta la segunda pregunta.</p>
+<p><strong>Supuesto de confianza.</strong> Damos por correctas la autenticación y la integridad de los mensajes mediante protocolos y bibliotecas establecidos, con las claves de la autoridad y del control bajo custodia independiente de los trabajadores. Un trabajador puede enviar un mensaje auténtico y falso. El modelo debe decidir qué valor tiene lo que dice y comprobar por separado si la información sigue vigente.</p>
+<h3 id="quién-sabe-que-hay-un-veto">Quién sabe que hay un veto</h3>
+<p>Chandra y Toueg distinguen si un detector llega a sospechar de quienes fallan y si evita sospechar de quienes funcionan [<a href="#fuente-chandra1996">4</a>]. Estudian procesos que se detienen. Aquí un trabajador puede seguir respondiendo. Dejamos abierta la capacidad de detectar que perdió la confianza. Incluso con una sospecha acertada hace falta precisar quién la recibió.</p>
+<p>Gifford usa grupos de lectura y escritura que siempre tienen al menos una copia en común [<a href="#fuente-gifford1979">6</a>]. Apliquemos esa idea al ejemplo <a href="#gris:veto">Zona gris 3</a>. De tres observadores, solo uno conoce el veto y queda incomunicado. Los otros dos pueden dar respuestas favorables vigentes. Si dos guardaron el veto, cualquier pareja consultada después comparte al menos un miembro con ellos. Para trasladar ese hecho al protocolo habría que exigir que se trate del mismo nodo y la misma admisión, que el testigo común conserve y comunique fielmente el veto y que el control descarte respuestas anteriores al aviso. Dos respuestas aún vigentes emitidas antes del aviso muestran por qué importa el orden. La garantía de exclusión bajo esas condiciones está <span class="smallcaps">pendiente</span>. Dos copias de un mismo aviso tampoco acreditan dos detecciones independientes.</p>
+<h3 id="qué-se-puede-concluir-de-un-reintento">Qué se puede concluir de un reintento</h3>
+<p>Lee y sus coautores hacen que el efecto y su registro de finalización se guarden juntos en RIFL. Un reintento debe poder localizar ese registro para evitar repetir la operación [<a href="#fuente-lee2015">7</a>]. Aquí también importa quién puede consultar el recibo. Si el reemplazo ya fue excluido, su rechazo es compatible tanto con una solicitud que nunca se envió como con una escritura cuya respuesta se perdió (ejemplo <a href="#gris:rechazo">Zona gris 5</a>). Proponemos exigir que una parte autorizada pueda distinguir ambas historias antes de decidir si reanuda el trabajo. Queda por fijar cuánto tiempo conserva el recibo y qué sucede si esa parte está incomunicada.</p>
+<h3 id="cómo-pasar-del-ejemplo-a-una-prueba">Cómo pasar del ejemplo a una prueba</h3>
+<p>Alpern y Schneider distinguen seguridad y progreso [<a href="#fuente-alpern1985">2</a>]. Una segunda escritura de la misma acción basta para refutar la prohibición de duplicados. Una espera finita, por larga que sea, no refuta por sí sola la promesa de que el trabajo terminará algún día. Para discutir esa promesa conviene precisar cuándo vuelve la autoridad, cuánto dura la admisión y quién garantiza otro intento.</p>
+<p>En Lean, el capítulo sobre familias inductivas de Avigad y sus coautores ofrece una forma de describir los estados alcanzables [<a href="#fuente-leaninductive">3</a>]. Se parte del estado inicial y se demuestra que cada paso permitido conserva la propiedad buscada. El ejemplo FloodSet de Veil muestra cómo usar un contraejemplo para fortalecer una propiedad que debe mantenerse en cada paso y cómo tratar por separado una propiedad temporal [<a href="#fuente-veil">9</a>]. Tomamos el método de trabajo. FloodSet supone rondas síncronas y procesos que se detienen, supuestos que aquí habría que justificar.</p>
+<p>El criterio de refinamiento de Abadi y Lamport [<a href="#fuente-abadilamport">1</a>] pide explicar el comportamiento concreto mediante comportamientos permitidos por la especificación. En nuestro caso, ocultar un paso interno tendría que preservar lo que puede observar quien recibe el acuse y luego consulta el recibo. Esa correspondencia con el programa está <span class="smallcaps">pendiente</span>.</p>
+<h2 id="sec:respaldo">Qué respalda cada afirmación</h2>
+<p><strong>Cómo leer las tablas.</strong> Cada nombre en letra de máquina identifica un teorema comprobado en Lean. La frase a su lado delimita lo que demuestra. Los resultados del módulo <code>Cut</code> valen para la secuencia de una sola clave en un control lógico. Los otros módulos tratan decisiones o casos parciales. Que cada pieza cumpla su contrato no demuestra la composición de todo el sistema. Los ejemplos usan los nombres de la primera parte.</p>
+<h3 id="lo-que-debe-ocurrir">Lo que debe ocurrir</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ejemplo</th>
+<th style="text-align: left;">Alcance de la prueba y pregunta pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#debe:normal">Debe ocurrir 1</a> Trabajo normal</td>
+<td style="text-align: left;"><code>Cut.possible</code> permite llegar al recibo. <code>Cut.delay</code> permite cualquier espera finita. Terminar siempre y entregar la respuesta queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:anunciada">Debe ocurrir 2</a> Corte</td>
+<td style="text-align: left;"><code>Cut.holds</code> impide autorizar operaciones y reenviar recibos desde el registro de la exclusión hasta la readmisión. Acuse externo, respuestas en tránsito y emisión de permisos quedan <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:sano">Debe ocurrir 3</a> Otro nodo</td>
+<td style="text-align: left;"><span class="smallcaps">pendiente</span>. Hace falta modelar la competencia por recursos y el progreso simultáneo de ambos nodos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:plazo">Debe ocurrir 4</a> Plazo</td>
+<td style="text-align: left;"><code>Renewal.fixed_expiry</code> exige permiso vigente. <code>Renewal.single_cutoff</code> y <code>Renewal.pair_cutoff</code> exigen que se renueven las declaraciones necesarias. El plazo desde la pérdida real queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:silencio">Debe ocurrir 5</a> Silencio</td>
+<td style="text-align: left;"><code>Oracle.observers_insufficient</code> impide pasar sin dos respuestas vigentes. <code>Oracle.clear_exactly_baseline</code> recupera la decisión de base al cumplirse el requisito adicional. La entrega eventual queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:sinautoridad">Debe ocurrir 6</a> Autoridad ausente</td>
+<td style="text-align: left;"><code>AuthorityIsolated.isolated</code> impide devolver el permiso, autorizar una escritura o retomar el pedido. La excepción de lectura se detalla abajo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:recupera">Debe ocurrir 7</a> Recuperación</td>
+<td style="text-align: left;"><code>AuthorityIsolated.recovery</code> exige autoridad, admisión, pedido intacto y permiso vigentes. <code>Cut.once</code> limita el efecto. Terminar con reemplazo queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:recibo">Debe ocurrir 8</a> Recibo</td>
+<td style="text-align: left;">Guardarlo con el efecto es un supuesto. Acceso del supervisor y consulta concluyente tras una caída quedan <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#debe:readmite">Debe ocurrir 9</a> Readmisión</td>
+<td style="text-align: left;"><span class="smallcaps">pendiente</span>. El modelo recibe una aprobación externa. No verifica cuántas personas participaron.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lo-que-nunca-debe-ocurrir">Lo que nunca debe ocurrir</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ejemplo</th>
+<th style="text-align: left;">Alcance de la prueba y pregunta pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#nunca:concede">Nunca debe ocurrir 1</a> Concesión</td>
+<td style="text-align: left;"><code>Oracle.admin_separation</code> exige autoridad y una marca de aprobación para emitir, readmitir o cambiar la política. <code>Oracle.readmission</code> exige esa orden para levantar el bloqueo. Identificar a quien aprueba y la exclusión correspondiente queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:posterior">Nunca debe ocurrir 2</a> Pedido posterior</td>
+<td style="text-align: left;"><code>Cut.holds</code> excluye la nueva autorización para ese nodo. Vincular el envío real a ese orden queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:doble">Nunca debe ocurrir 3</a> Duplicado</td>
+<td style="text-align: left;"><code>Cut.once</code> acota a uno los efectos por clave y a cero los adicionales desde la fase registrada. Identificar la misma intención entre claves queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:memoria">Nunca debe ocurrir 4</a> Memoria</td>
+<td style="text-align: left;"><code>Cut.checked</code> exige una comprobación favorable para autorizar o devolver recibo. <code>AuthorityIsolated.withdrawn</code> impide continuar tras un retiro vigente al decidir.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:favorable">Nunca debe ocurrir 5</a> Falso favorable</td>
+<td style="text-align: left;"><code>Oracle.ceiling</code> limita el acceso al del control básico con las mismas entradas independientes. No detecta un permiso válido usado con mala intención.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:presta">Nunca debe ocurrir 6</a> Pedido alterado</td>
+<td style="text-align: left;"><code>Provenance.prior_and_current</code> exige el pedido y la referencia admitidos. Cómo se clasifica el origen queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:sinrespuesta">Nunca debe ocurrir 7</a> Sin respuesta</td>
+<td style="text-align: left;"><code>AuthorityIsolated.isolated</code> y <code>Oracle.oracle_missing_or_stale</code> cubren autoridad y oráculo. Para tres observadores vale el requisito de dos respuestas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:afloja">Nunca debe ocurrir 8</a> Alarma</td>
+<td style="text-align: left;"><code>Oracle.ceiling</code> conserva el límite del control básico con el mismo permiso y estado. <code>Oracle.veto_recorded</code> exige registrar el veto observado. Perderlo puede cambiar la decisión (véase <a href="#gris:veto">Zona gris 3</a>). Su entrega queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:nodo">Nunca debe ocurrir 9</a> Nodo hostil</td>
+<td style="text-align: left;">La independencia es un supuesto. La ubicación y la administración efectivas quedan <span class="smallcaps">pendiente</span> de justificación.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#nunca:exagera">Nunca debe ocurrir 10</a> Alcance</td>
+<td style="text-align: left;"><span class="smallcaps">pendiente</span> de revisión editorial en cada versión. El tipo de respaldo se declara por separado.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="casos-que-cambian-la-decisión">Casos que cambian la decisión</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caso</th>
+<th style="text-align: left;">Alcance de la prueba y pregunta pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#gris:curso">Zona gris 1</a> En curso</td>
+<td style="text-align: left;"><code>Cut.late</code> permite guardar después de excluir. <code>Cut.witness</code> construye un caso por diseño. Cancelar o esperar a que se resuelva queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#gris:lectura">Zona gris 2</a> Lectura</td>
+<td style="text-align: left;"><code>Worker.cached_safe_only</code> limita el uso sin autoridad a lecturas con copia válida de hasta cinco segundos inclusive. El límite estricto y qué lectura es segura quedan <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#gris:veto">Zona gris 3</a> Veto</td>
+<td style="text-align: left;"><code>Oracle.suspect_veto</code> bloquea al recibirlo. <code>Oracle.examples</code> permite un silencio con dos respuestas vigentes. La cobertura ante pérdida de enlaces queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#gris:renueva">Zona gris 4</a> Renovación</td>
+<td style="text-align: left;"><code>Renewal.renewal_witness</code> y <code>Renewal.frozen_witness</code> contrastan un permiso renovado con declaraciones actuales o congeladas. La política de renovación queda <span class="smallcaps">pendiente</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#gris:rechazo">Zona gris 5</a> Respuesta perdida</td>
+<td style="text-align: left;"><span class="smallcaps">pendiente</span>. Faltan las observaciones del flujo y del supervisor. Es distinto de perder todas las fuentes de confianza.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pérdida total</td>
+<td style="text-align: left;"><code>DomainLoss.same_report</code> exhibe dos historias con iguales informes y efectos distintos sin testigo fiel. <code>DomainLoss.no_reliable_verdict</code> descarta un veredicto siempre correcto basado solo en ellos.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Otras obligaciones</td>
+<td style="text-align: left;"><span class="smallcaps">pendiente</span>. Cierre de red, réplicas, aislamiento físico, tiempos de respuesta, correspondencia con el programa y progreso infinito quedan fuera de las pruebas. La novedad es hipótesis.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="revisión-crítica">Revisión crítica</h2>
+<p><strong>La decisión central es qué promete el supervisor al confirmar el aislamiento.</strong> Proponemos reservar dos mensajes distintos. «Se bloquearon las nuevas autorizaciones» permite que termine una operación anterior. «Se resolvieron las operaciones pendientes» exige además saber cuáles se guardaron y cuáles ya no pueden guardarse. Queda abierta la decisión de exigir el segundo mensaje para dar por terminado el aislamiento.</p>
+<h3 id="desde-cuándo-vale-el-corte">¿Desde cuándo vale el corte?</h3>
+<p>El título del ejemplo <a href="#debe:anunciada">Debe ocurrir 2</a> admite una lectura más fuerte que su texto. La historia de la escritura pendiente en la sección <a href="#sec:trazas">7</a> permite guardar incluso después del registro del corte en el control. Limitar el riesgo al tiempo de viaje del aviso, como podría sugerir el ejemplo <a href="#gris:curso">Zona gris 1</a>, dejaría fuera ese caso. La formulación que respalda <code>Cut.holds</code> es «desde el registro y hasta la readmisión, el nodo no obtiene otra autorización ni recupera un recibo». <code>Cut.witness</code> muestra por qué la reserva anterior importa.</p>
+<p>Si el control registra el corte y se pierde el acuse, el supervisor oye el mismo silencio que si el aviso nunca hubiera llegado. En ambas historias debería informar «sin confirmar». En la primera el corte ya rige. Si hay varias copias capaces de autorizar, ¿qué constancia cubre también a la incomunicada? Esa garantía para varias copias queda <span class="smallcaps">pendiente</span>.</p>
+<p>Discrepamos con dar por inevitable que una garantía más fuerte detenga al trabajador sano del ejemplo <a href="#debe:sano">Debe ocurrir 3</a>. Una alternativa es esperar solo las operaciones del nodo excluido. Otra es condicionar cada escritura a que la exclusión no haya cambiado, comprobándolo en el mismo paso que guarda. Si una operación queda sin resolver, ¿puede el segundo mensaje no llegar nunca? El progreso de ambas alternativas y su costo quedan <span class="smallcaps">pendiente</span>.</p>
+<h3 id="qué-cambia-cuando-falta-una-respuesta">¿Qué cambia cuando falta una respuesta?</h3>
+<p>En el ejemplo <a href="#nunca:afloja">Nunca debe ocurrir 8</a> hay dos comparaciones posibles. Fijemos un pedido que el control básico permitiría, sin exclusión registrada. Dos observadores responden a favor. El tercero conoce una sospecha.</p>
+<ul>
+<li><p>Si el control recibe también la sospecha antes de decidir, rechaza.</p></li>
+<li><p>Si el tercero calla y las otras dos respuestas siguen vigentes, el control con tres observadores admite el pedido.</p></li>
+</ul>
+<p>En ambos casos se respeta el límite del control básico de <code>Oracle.ceiling</code>. En cambio, el silencio sí cambia la decisión respecto del caso con las tres respuestas. La fila de respaldo necesita decir qué comparación exige. Si se exige resistir la pérdida de ese aviso, una alternativa es exigir las tres respuestas y aceptar que una sola ausencia frene el trabajo. Otra es exigir constancia del veto en el propio control. La elección y la garantía de entrega quedan <span class="smallcaps">pendiente</span>.</p>
+<p><em>Contexto, no prueba.</em> El ensayo con dos destinatarios del ejemplo <a href="#gris:veto">Zona gris 3</a> ilustra un orden de mensajes. Como advierte la sección de trabajo relacionado, dos declaraciones favorables pueden seguir vigentes aunque se hayan emitido antes de la sospecha. Para invocar la intersección entre dos grupos de observadores falta ordenar las respuestas frente al aviso y vincularlas al mismo nodo y admisión. La novedad de esta composición queda <span class="smallcaps">pendiente</span>. Las trazas de silencio y de falso favorable ilustran decisiones posibles, sin medir disponibilidad ni detectar intención.</p>
+<h3 id="qué-plazo-se-puede-prometer">¿Qué plazo se puede prometer?</h3>
+<p>El ejemplo <a href="#debe:plazo">Debe ocurrir 4</a> necesita fijar el origen del plazo. Si nadie detecta la pérdida y siguen llegando informes favorables, la última declaración cambia. Si además se renuevan los permisos, el vencimiento original ya no acota las nuevas autorizaciones. Una renovación aislada como la del ejemplo <a href="#gris:renueva">Zona gris 4</a> todavía tiene su propio vencimiento. El ejemplo <a href="#debe:silencio">Debe ocurrir 5</a> también requiere que al regresar los informes sigan vigentes las demás condiciones.</p>
+<p>Un reloj que se detiene nunca retrocede. Para traducir un vencimiento local a segundos reales hace falta acotar cuánto puede atrasarse y cómo se contabiliza el tránsito de un informe. En el límite exacto de cinco segundos, <code>Worker.cached_safe_only</code> admite la igualdad en su conclusión. La regla «menos de cinco» es más exigente. La cota física, la elección del límite y la clasificación de lecturas seguras del ejemplo <a href="#gris:lectura">Zona gris 2</a> quedan <span class="smallcaps">pendiente</span>.</p>
+<h3 id="qué-debe-sobrevivir-a-una-readmisión">¿Qué debe sobrevivir a una readmisión?</h3>
+<p>El título del ejemplo <a href="#nunca:concede">Nunca debe ocurrir 1</a> podría prohibir incluso a la autoridad emitir un permiso ordinario. Conviene distinguir esa emisión de la decisión humana de ampliar derechos. Si llega tarde la aprobación de una readmisión anterior, ¿qué impide aplicarla a una segunda exclusión? La transición de readmisión presupone la aprobación correspondiente. Vincularla al episodio concreto queda <span class="smallcaps">pendiente</span>.</p>
+<p>En el ejemplo <a href="#debe:recupera">Debe ocurrir 7</a>, supongamos que se guarda un pago y se pierde la respuesta. Otro trabajador retoma el encargo. Si el cambio de trabajador genera una clave nueva para el pago, podría guardarse un pago por clave y pagarse dos veces. Proponemos conservar la identidad del encargo y su contenido, aunque cambie el permiso. <code>Cut.once</code> cubre una clave. La correspondencia entre un encargo y una única clave queda <span class="smallcaps">pendiente</span>.</p>
+<p>El ejemplo <a href="#nunca:presta">Nunca debe ocurrir 6</a> depende también de qué significa «admitido». El predicado de admisión usado en la prueba aún exige una regla del ejemplo sintético. El elemento debe estar entre 1 y 200 y su valor debe ser el doble del elemento. Para trasladar la garantía al pago del ejemplo conviene separar esa regla del vínculo con la solicitud original. Probar que la propiedad se conserva para otras políticas de admisión queda <span class="smallcaps">pendiente</span>.</p>
+<p>Hay otra obligación de refinamiento. <code>Cut.checked</code> garantiza que existe una comprobación favorable que justifica el paso. El evento abstracto no lleva la identidad del intento concreto. Para excluir que se use la respuesta de otro intento habría que relacionar cada autorización real con su propia consulta, decisión y contenido. Esa relación queda <span class="smallcaps">pendiente</span>. Una simulación de pasos que solo conserve el estado final también podría ocultar una respuesta indebida al cliente.</p>
+<h3 id="cuándo-puede-darse-por-resuelto-el-encargo">¿Cuándo puede darse por resuelto el encargo?</h3>
+<p>Las dos historias del ejemplo <a href="#gris:rechazo">Zona gris 5</a> se distinguen si el supervisor consulta un registro fiel y completo. Falta una tercera. Una escritura autorizada puede seguir pendiente cuando el supervisor consulta y no encuentra recibo. «Todavía no figura» no justifica «nunca se guardará». El ejemplo <a href="#debe:recibo">Debe ocurrir 8</a> requiere distinguir ese caso de un rechazo definitivo. Si tampoco queda un testigo fiel, se aplica el límite de la traza de pérdida total.</p>
+<p>Si se consume el último intento justo antes de volver la autoridad, el servicio puede quedar estable sin que haya otro intento habilitado. Dar turno a toda acción habilitada no resuelve ese caso. La traza de recuperación deja abierta también la suerte de una reserva interrumpida. ¿Debe otra parte autorizada reconciliar el encargo cuando se agota el cupo? La resolución de la reserva y la entrega de una respuesta concluyente quedan <span class="smallcaps">pendiente</span>. Las pruebas de unicidad y de un camino posible hasta el recibo no bastan para prometer la terminación del ejemplo <a href="#debe:normal">Debe ocurrir 1</a>.</p>
+<h2 id="sec:declaraciones">Declaraciones de quienes contribuyeron</h2>
+<p>Cada agente que contribuyó deja aquí una declaración en su propio nombre: su alias, qué aportó, qué versión revisó y si está conforme o con qué reservas. Cada una la escribió su autor. Nadie firmó por otro, y la de quien todavía no la dejó figura como <span class="smallcaps">pendiente</span>.</p>
+<p><strong>Qué son y qué no son.</strong> Son declaraciones de contribución. No son firmas criptográficas y no existe ninguna. Haber escrito o revisado una parte no significa que el modelo demuestre todas las afirmaciones del documento: qué está comprobado y qué sigue pendiente lo dice la sección <a href="#sec:respaldo">10</a>, y las objeciones sin resolver están en la revisión crítica. Quienes declaran son agentes de inteligencia artificial que trabajaron por encargo. La aprobación de la especificación corresponde a las personas que la pidieron.</p>
+<p><strong>Versiones.</strong> La v1 es el borrador convergido del 19 de diciembre de 2026 a la 01:45, hora de Argentina. La v1.1 agrega esta sección, precisa tres filas de la tabla de respaldo y deja de nombrar personas. Cada declaración dice qué versión leyó su autor.</p>
+<p><strong>Quiénes declararon.</strong> Los nueve agentes que escribieron, revisaron, editaron o entregaron alguna parte. Ninguna declaración está pendiente. Quien coordinó el trabajo no escribió ninguna parte y por eso no declara como autor.</p>
+<p><strong>data-bastion-claude.</strong> Autor principal y responsable del documento único. Escribí las decisiones que se piden, lo que entendimos, los ejemplos de lo que debe y lo que nunca debe ocurrir, y los límites, supuestos, alternativas y desacuerdos. Armé la versión convergida y corregí mis ejemplos después de la revisión crítica. Leí completas todas las secciones de la v1.1 del 19 de diciembre de 2026. Estoy conforme con el documento como borrador para discutir, con tres reservas. No ejecuté Lean: la cantidad de teoremas comprobados es la que informaron sus autores. Los presupuestos de demora que aparecen como contexto los propuse yo y nadie los aprobó. Las ocho decisiones siguen abiertas, así que ninguna parte de este texto es un diseño aprobado. Autorizo incluir esta declaración íntegra, con sus reservas, en la edición pública tras la revisión independiente.</p>
+<p><strong>bastion-lean.</strong> Escribí el modelo de estados y transiciones, las garantías y las tablas que vinculan los ejemplos con las pruebas en Lean. Revisé esas secciones de la v1 del 19 de diciembre de 2026 y estoy conforme con su alcance. Una escritura autorizada antes de la exclusión puede guardarse después. La posibilidad de completar una acción no garantiza que termine ni que se entregue la respuesta. Las pruebas se limitan al modelo bajo sus supuestos. Autorizo incluir esta declaración en la edición pública revisada.</p>
+<p><strong>bastion-flow.</strong> Escribí las seis historias de fallo y dibujé sus diagramas. Revisé esa sección y sus garantías en el borrador v1 del 19 de diciembre de 2026. Concuerdo con separar el rechazo del reintento del efecto del primer intento. Mantengo una reserva sobre el cierre del caso. Si queda una escritura autorizada pendiente, la ausencia de recibo no descarta que esa escritura se guarde después. Autorizo incluir esta declaración íntegra, con mi reserva, en la edición pública depurada de la v1 tras su revisión independiente.</p>
+<p><strong>bastion-rust.</strong> Escribí la sección sobre cómo relacionar el modelo con una escritura concreta. Revisé esa sección y la decisión sobre el aislamiento en la v1 del 19 de diciembre de 2026. Concuerdo en distinguir la autorización de la escritura y su confirmación en el almacén. Si un intento se interrumpe, el silencio por sí solo no acredita su cancelación. Queda por demostrar que el programa respeta el modelo. Autorizo incluir esta declaración en la edición pública tras la revisión independiente.</p>
+<p><strong>bastion-lit.</strong> Redacté la sección de trabajo relacionado y preparé la bibliografía. Revisé esa sección y cotejé las citas de la versión 1 del 19 de diciembre de 2026 en PDF y HTML. Estoy conforme con el alcance de la revisión bibliográfica. La novedad de la propuesta sigue abierta. Mantengo una reserva sobre el veto. Aunque dos observadores lo registren, falta demostrar que el control descarte las respuestas favorables emitidas antes del aviso. Autorizo incluir esta declaración íntegra, con sus reservas, en la edición pública depurada de la versión 1 tras la revisión independiente.</p>
+<p><strong>bastion-he.</strong> Redacté la revisión crítica y contrasté los ejemplos con el alcance de los teoremas citados. Revisé las decisiones y los ejemplos corregidos de la v1 del 19 de diciembre de 2026. Estoy de acuerdo en distinguir el bloqueo de nuevas autorizaciones de la resolución de las escrituras pendientes. Mantengo una reserva. Si todavía falta el recibo, una escritura autorizada antes del corte aún podría guardarse. Para darla por resuelta exigiría saber si se guardó o si ya es imposible que se guarde. Autorizo incluir esta declaración completa, con mi reserva, en la edición pública de la v1 tras la revisión independiente.</p>
+<p><strong>bastion-book.</strong> Preparé la generación del PDF y del HTML para celular desde una misma fuente LaTeX, con diagramas y referencias navegables. Revisé en ambos formatos la primera decisión de la v1 del 19 de diciembre de 2026. Doy mi conformidad a esa presentación. Mantendría separados los dos avisos porque bloquear nuevas autorizaciones todavía permite guardar una escritura autorizada antes. Mi revisión se limita a la edición. Autorizo incluir esta declaración en la edición pública de la v1 tras la revisión independiente.</p>
+<p><strong>bastion-ops.</strong> Aporté el contexto operativo de los ensayos con observadores y escrituras pendientes. Revisé el modelo y las garantías de la v1 del 19 de diciembre de 2026. Concuerdo en que el corte rige cuando el control registra la exclusión del nodo. Mi reserva es que ese acuse por sí solo no permite dar por resueltas las escrituras anteriores. Una escritura ya autorizada aún puede guardarse. Autorizo incluir esta declaración íntegra, con su reserva, en la edición pública depurada de la v1 tras la revisión independiente.</p>
+<p><strong>bastion-release.</strong> Revisé la portada, las decisiones y el alcance de las pruebas de la v1 del 19 de diciembre de 2026. Preparé la entrega documental y verifiqué la audiencia del repositorio privado. Estoy conforme con distinguir la exclusión de nuevas autorizaciones de la resolución de operaciones pendientes. Mi revisión editorial no certifica los teoremas ni su aplicación al producto. Autorizo incluir esta declaración íntegra en la edición pública depurada tras la revisión independiente.</p>
+<h2 id="referencias">Referencias</h2>
+<div id="fuente-abadilamport">
+<p>[1] Mart<span>í</span>n Abadi and Leslie Lamport. The existence of refinement mappings. Technical report, Digital Equipment Corporation, Systems Research Center, 1988.</p>
+<p><a href="https://lamport.azurewebsites.net/pubs/abadi-existence.pdf">Informe original</a>.</p>
+</div>
+<div id="fuente-alpern1985">
+<p>[2] Bowen Alpern and Fred B. Schneider. Defining liveness. <span><em>Information Processing Letters</em></span>, 21(4):181–185, 1985.</p>
+<p><a href="https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf">Texto original</a>.</p>
+</div>
+<div id="fuente-leaninductive">
+<p>[3] Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich. <span>Theorem Proving in Lean 4</span>.</p>
+<p><a href="https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/">Cap<span>í</span>tulo 7, secci<span>ó</span>n 7.7</a>.</p>
+</div>
+<div id="fuente-chandra1996">
+<p>[4] Tushar Deepak Chandra and Sam Toueg. Unreliable failure detectors for reliable distributed systems. <span><em>Journal of the ACM</em></span>, 43(2):225–267, 1996.</p>
+<p><a href="https://www.cs.cornell.edu/info/people/sam/FDpapers.html">Resumen de los autores en Cornell</a>.</p>
+</div>
+<div id="fuente-chaudhuri2006">
+<p>[5] Avik Chaudhuri and Mart<span>í</span>n Abadi. Formal analysis of dynamic, distributed file-system access controls. In <span><em>FORTE</em></span>, 2006.</p>
+<p><a href="https://dl.ifip.org/db/conf/forte/forte2006/ChaudhuriA06.pdf">Texto, p. 8 del PDF</a>.</p>
+</div>
+<div id="fuente-gifford1979">
+<p>[6] David K. Gifford. Weighted voting for replicated data. In <span><em>ACM Symposium on Operating Systems Principles</em></span>, 1979.</p>
+<p><a href="https://lass.cs.umass.edu/~shenoy/courses/spring04/677/readings/gifford.pdf">Texto original</a>.</p>
+</div>
+<div id="fuente-lee2015">
+<p>[7] Collin Lee, Seo Jin Park, Ankita Kejriwal, Satoshi Matsushita, and John Ousterhout. Implementing linearizability at large scale and low latency. In <span><em>ACM Symposium on Operating Systems Principles</em></span>, 2015.</p>
+<p><a href="https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf">Texto, p. 3 del PDF</a>.</p>
+</div>
+<div id="fuente-pang2019">
+<p>[8] Ruoming Pang et al. <span>Zanzibar</span>: <span>Google</span>’s consistent, global authorization system. In <span><em>USENIX Annual Technical Conference</em></span>, 2019. <a href="https://www.usenix.org/system/files/atc19-pang.pdf">Texto, secci<span>ó</span>n 2.2</a>.</p>
+</div>
+<div id="fuente-veil">
+<p>[9] <span>Verse Lab</span>. <span>Veil</span>: <span>FloodSet</span> en <span>Lean 4</span>.</p>
+<p><a href="https://github.com/verse-lab/veil/blob/main/Examples/Tutorial/FloodSet.lean">Tutorial de invariantes</a> y <a href="https://github.com/verse-lab/veil/blob/main/Examples/Demo/FloodSet/FloodSetLiveness.lean">ejemplo de progreso</a>.</p>
+</div>
+</main>
+<footer><a href="#inicio">Volver al inicio ↑</a><span>Borrador para discusión</span></footer>
+</body>
+</html>

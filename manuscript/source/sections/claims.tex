@@ -1,0 +1,60 @@
+\section{Qué respalda cada afirmación}
+\label{sec:respaldo}
+
+\textbf{Cómo leer las tablas.} Cada nombre en letra de máquina identifica
+un teorema comprobado en Lean. La frase a su lado delimita lo que demuestra.
+Los resultados del módulo \texttt{Cut} valen para la secuencia de una sola
+clave en un control lógico. Los otros módulos tratan decisiones o casos
+parciales. Que cada pieza cumpla su contrato no demuestra la composición
+de todo el sistema. Los ejemplos usan los nombres de la primera parte.
+
+\subsection{Lo que debe ocurrir}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+Ejemplo & Alcance de la prueba y pregunta pendiente \\
+\midrule
+\ref{debe:normal} Trabajo normal & \texttt{Cut.possible} permite llegar al recibo. \texttt{Cut.delay} permite cualquier espera finita. Terminar siempre y entregar la respuesta queda \pendiente. \\
+\ref{debe:anunciada} Corte & \texttt{Cut.holds} impide autorizar operaciones y reenviar recibos desde el registro de la exclusión hasta la readmisión. Acuse externo, respuestas en tránsito y emisión de permisos quedan \pendiente. \\
+\ref{debe:sano} Otro nodo & \pendiente. Hace falta modelar la competencia por recursos y el progreso simultáneo de ambos nodos. \\
+\ref{debe:plazo} Plazo & \texttt{Renewal.fixed\_expiry} exige permiso vigente. \texttt{Renewal.single\_cutoff} y \texttt{Renewal.pair\_cutoff} exigen que se renueven las declaraciones necesarias. El plazo desde la pérdida real queda \pendiente. \\
+\ref{debe:silencio} Silencio & \texttt{Oracle.observers\_insufficient} impide pasar sin dos respuestas vigentes. \texttt{Oracle.clear\_exactly\_baseline} recupera la decisión de base al cumplirse el requisito adicional. La entrega eventual queda \pendiente. \\
+\ref{debe:sinautoridad} Autoridad ausente & \texttt{AuthorityIsolated.isolated} impide devolver el permiso, autorizar una escritura o retomar el pedido. La excepción de lectura se detalla abajo. \\
+\ref{debe:recupera} Recuperación & \texttt{AuthorityIsolated.recovery} exige autoridad, admisión, pedido intacto y permiso vigentes. \texttt{Cut.once} limita el efecto. Terminar con reemplazo queda \pendiente. \\
+\ref{debe:recibo} Recibo & Guardarlo con el efecto es un supuesto. Acceso del supervisor y consulta concluyente tras una caída quedan \pendiente. \\
+\ref{debe:readmite} Readmisión & \pendiente. El modelo recibe una aprobación externa. No verifica cuántas personas participaron. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Lo que nunca debe ocurrir}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+Ejemplo & Alcance de la prueba y pregunta pendiente \\
+\midrule
+\ref{nunca:concede} Concesión & \texttt{Oracle.admin\_separation} exige autoridad y una marca de aprobación para emitir, readmitir o cambiar la política. \texttt{Oracle.readmission} exige esa orden para levantar el bloqueo. Identificar a quien aprueba y la exclusión correspondiente queda \pendiente. \\
+\ref{nunca:posterior} Pedido posterior & \texttt{Cut.holds} excluye la nueva autorización para ese nodo. Vincular el envío real a ese orden queda \pendiente. \\
+\ref{nunca:doble} Duplicado & \texttt{Cut.once} acota a uno los efectos por clave y a cero los adicionales desde la fase registrada. Identificar la misma intención entre claves queda \pendiente. \\
+\ref{nunca:memoria} Memoria & \texttt{Cut.checked} exige una comprobación favorable para autorizar o devolver recibo. \texttt{AuthorityIsolated.withdrawn} impide continuar tras un retiro vigente al decidir. \\
+\ref{nunca:favorable} Falso favorable & \texttt{Oracle.ceiling} limita el acceso al del control básico con las mismas entradas independientes. No detecta un permiso válido usado con mala intención. \\
+\ref{nunca:presta} Pedido alterado & \texttt{Provenance.prior\_and\_current} exige el pedido y la referencia admitidos. Cómo se clasifica el origen queda \pendiente. \\
+\ref{nunca:sinrespuesta} Sin respuesta & \texttt{AuthorityIsolated.isolated} y \texttt{Oracle.oracle\_missing\_or\_stale} cubren autoridad y oráculo. Para tres observadores vale el requisito de dos respuestas. \\
+\ref{nunca:afloja} Alarma & \texttt{Oracle.ceiling} conserva el límite del control básico con el mismo permiso y estado. \texttt{Oracle.veto\_recorded} exige registrar el veto observado. Perderlo puede cambiar la decisión (véase \ref{gris:veto}). Su entrega queda \pendiente. \\
+\ref{nunca:nodo} Nodo hostil & La independencia es un supuesto. La ubicación y la administración efectivas quedan \pendiente{} de justificación. \\
+\ref{nunca:exagera} Alcance & \pendiente{} de revisión editorial en cada versión. El tipo de respaldo se declara por separado. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Casos que cambian la decisión}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+Caso & Alcance de la prueba y pregunta pendiente \\
+\midrule
+\ref{gris:curso} En curso & \texttt{Cut.late} permite guardar después de excluir. \texttt{Cut.witness} construye un caso por diseño. Cancelar o esperar a que se resuelva queda \pendiente. \\
+\ref{gris:lectura} Lectura & \texttt{Worker.cached\_safe\_only} limita el uso sin autoridad a lecturas con copia válida de hasta cinco segundos inclusive. El límite estricto y qué lectura es segura quedan \pendiente. \\
+\ref{gris:veto} Veto & \texttt{Oracle.suspect\_veto} bloquea al recibirlo. \texttt{Oracle.examples} permite un silencio con dos respuestas vigentes. La cobertura ante pérdida de enlaces queda \pendiente. \\
+\ref{gris:renueva} Renovación & \texttt{Renewal.renewal\_witness} y \texttt{Renewal.frozen\_witness} contrastan un permiso renovado con declaraciones actuales o congeladas. La política de renovación queda \pendiente. \\
+\ref{gris:rechazo} Respuesta perdida & \pendiente. Faltan las observaciones del flujo y del supervisor. Es distinto de perder todas las fuentes de confianza. \\
+Pérdida total & \texttt{DomainLoss.same\_report} exhibe dos historias con iguales informes y efectos distintos sin testigo fiel. \texttt{DomainLoss.no\_reliable\_verdict} descarta un veredicto siempre correcto basado solo en ellos. \\
+Otras obligaciones & \pendiente. Cierre de red, réplicas, aislamiento físico, tiempos de respuesta, correspondencia con el programa y progreso infinito quedan fuera de las pruebas. La novedad es hipótesis. \\
+\bottomrule
+\end{tabularx}
+

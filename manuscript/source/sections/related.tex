@@ -1,0 +1,92 @@
+\section{Trabajo relacionado y alcance del posible aporte}
+
+\textbf{¿Qué tendría que aportar esta especificación?}
+La revocación distribuida, la intersección de grupos de respuesta y los
+recibos duraderos tienen antecedentes. Nuestra hipótesis de trabajo es que
+vale la pena especificar juntos tres hechos que pueden ocurrir en momentos
+distintos. Un observador registra una sospecha, el control confirma la
+exclusión y el almacenamiento hace visible una escritura. El caso que
+distingue las alternativas es el de la escritura ya autorizada del
+ejemplo~\ref{gris:curso}. La novedad de esa combinación está \pendiente.
+Esta revisión dirigida cubre antecedentes de cada pieza. Queda por buscar
+una especificación que cubra la misma historia completa, incluida la
+readmisión, bajo los mismos supuestos de confianza.
+
+\subsection{Qué significa retirar un permiso}
+
+Chaudhuri y Abadi estudian un permiso que un servidor entrega y un disco
+comprueba después. Comparan comunicar la revocación a los discos con
+aceptar una demora acotada hasta que caduque el permiso~\cite{chaudhuri2006}.
+En Zanzibar, Pang y sus coautores describen el riesgo de mostrar contenido
+nuevo a quien ya perdió acceso si se consulta una versión antigua de los
+permisos~\cite{pang2019}. Para nuestro borrador son dos preguntas distintas.
+¿Cuándo deja de servir una autorización anterior? ¿Qué cambio debe haber
+visto el control antes de decidir sobre una acción nueva? Un plazo por sí
+solo deja abierta la segunda pregunta.
+
+\textbf{Supuesto de confianza.} Damos por correctas la autenticación y la
+integridad de los mensajes mediante protocolos y bibliotecas establecidos,
+con las claves de la autoridad y del control bajo custodia independiente de
+los trabajadores. Un trabajador puede enviar un mensaje auténtico y falso.
+El modelo debe decidir qué valor tiene lo que dice y comprobar por separado
+si la información sigue vigente.
+
+\subsection{Quién sabe que hay un veto}
+
+Chandra y Toueg distinguen si un detector llega a sospechar de quienes
+fallan y si evita sospechar de quienes funcionan~\cite{chandra1996}.
+Estudian procesos que se detienen. Aquí un trabajador puede seguir
+respondiendo. Dejamos abierta la capacidad de detectar que perdió la
+confianza. Incluso con una sospecha acertada hace falta precisar quién la
+recibió.
+
+Gifford usa grupos de lectura y escritura que siempre tienen al menos
+una copia en común~\cite{gifford1979}. Apliquemos esa idea al
+ejemplo~\ref{gris:veto}. De tres observadores, solo uno conoce el veto y queda
+incomunicado. Los otros dos pueden dar respuestas favorables vigentes.
+Si dos guardaron el veto, cualquier pareja consultada después comparte
+al menos un miembro con ellos. Para trasladar ese hecho al protocolo
+habría que exigir que se trate del mismo nodo y la misma admisión, que
+el testigo común conserve y comunique fielmente el veto y que el control
+descarte respuestas anteriores al aviso. Dos respuestas aún vigentes
+emitidas antes del aviso muestran por qué importa el orden. La garantía
+de exclusión bajo esas condiciones está \pendiente. Dos copias de un
+mismo aviso tampoco acreditan dos detecciones independientes.
+
+\subsection{Qué se puede concluir de un reintento}
+
+Lee y sus coautores hacen que el efecto y su registro de finalización se
+guarden juntos en RIFL. Un reintento debe poder localizar ese registro
+para evitar repetir la operación~\cite{lee2015}. Aquí también importa
+quién puede consultar el recibo. Si el reemplazo ya fue excluido, su
+rechazo es compatible tanto con una solicitud que nunca se envió como
+con una escritura cuya respuesta se perdió (ejemplo~\ref{gris:rechazo}).
+Proponemos exigir que una parte autorizada pueda distinguir ambas
+historias antes de decidir si
+reanuda el trabajo. Queda por fijar cuánto tiempo conserva el recibo
+y qué sucede si esa parte está incomunicada.
+
+\subsection{Cómo pasar del ejemplo a una prueba}
+
+Alpern y Schneider distinguen seguridad y progreso~\cite{alpern1985}.
+Una segunda escritura de la misma acción basta para refutar la
+prohibición de duplicados. Una espera finita, por larga que sea, no
+refuta por sí sola la promesa de que el trabajo terminará algún día.
+Para discutir esa promesa conviene precisar cuándo vuelve la autoridad,
+cuánto dura la admisión y quién garantiza otro intento.
+
+En Lean, el capítulo sobre familias inductivas de Avigad y sus coautores
+ofrece una forma de describir los estados alcanzables~\cite{leaninductive}.
+Se parte del estado inicial y se demuestra que cada paso permitido
+conserva la propiedad buscada. El ejemplo FloodSet de Veil muestra cómo
+usar un contraejemplo para fortalecer una propiedad que debe mantenerse
+en cada paso y cómo tratar por separado una propiedad temporal~\cite{veil}.
+Tomamos el método de trabajo. FloodSet supone rondas síncronas y procesos
+que se detienen, supuestos que aquí habría que justificar.
+
+El criterio de refinamiento de Abadi y Lamport~\cite{abadilamport}
+pide explicar el comportamiento concreto mediante comportamientos
+permitidos por la especificación. En nuestro caso, ocultar un paso
+interno tendría que preservar lo que puede observar quien recibe el
+acuse y luego consulta el recibo. Esa correspondencia con el programa
+está \pendiente.

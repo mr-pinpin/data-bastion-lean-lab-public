@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="66" viewBox="0 0 474 66" role="img" aria-labelledby="title desc">
+<title id="title">Persistencia posterior al corte</title>
+<desc id="desc">Tras el aviso se autoriza una acción. La exclusión la deja pendiente. Puede guardarse con el nodo excluido.</desc>
+<rect x="0.0" y="5" width="96.0" height="56" rx="7" fill="#eef3f9"/>
+<text x="48.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#385674">Avisar</text>
+<text x="48.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#385674">libre</text>
+<path d="M98.0 33 H109.0 V33 H122.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<rect x="126.0" y="5" width="96.0" height="56" rx="7" fill="#163653"/>
+<text x="174.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Autorizar</text>
+<text x="174.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ffffff">pendiente</text>
+<path d="M224.0 33 H235.0 V33 H248.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<rect x="252.0" y="5" width="96.0" height="56" rx="7" fill="#fff0db"/>
+<text x="300.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#893d0e">Excluir</text>
+<text x="300.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#893d0e">pendiente</text>
+<path d="M350.0 33 H361.0 V33 H374.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<rect x="378.0" y="5" width="96.0" height="56" rx="7" fill="#e1f5ee"/>
+<text x="426.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#07574c">Guardar</text>
+<text x="426.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#07574c">registrada</text>
+</svg>

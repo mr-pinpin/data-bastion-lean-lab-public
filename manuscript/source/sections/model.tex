@@ -1,0 +1,78 @@
+\section{Qué cambia cuando el control excluye a un nodo}
+\label{sec:modelo}
+
+\textbf{Decisión propuesta.} Confirmar el corte significa que el control de datos
+ya registró la exclusión. Desde ese paso rechaza nuevas autorizaciones del nodo
+hasta su readmisión. Una escritura autorizada antes puede guardarse incluso
+después del corte. Si se quiere prohibir también eso, hay que cambiar la
+regla de persistencia o el significado de la confirmación.
+
+\subsection{Qué observa el control y de quién se fía}
+
+El adversario puede dirigir a todos los trabajadores, elegir cuándo piden
+algo, repetir solicitudes, cambiar los datos que presentan o callar.
+También admitimos mensajes tardíos o ausentes e informes equivocados en
+ambos sentidos. Una pérdida real puede no producir ningún aviso. El control
+decide con lo que recibe y con sus registros, sin conocer la intención real.
+
+Suponemos que el único camino de escritura pasa por un control fiel, que
+el almacén respeta sus decisiones y conserva juntos el efecto y su recibo,
+y que la autoridad informa la vigencia real al consultar. Una admisión
+vincula la solicitud original aprobada con una referencia que los
+trabajadores no pueden inventar ni reasignar. Suponemos identidad, integridad
+y autenticación mediante bibliotecas establecidas. Un administrador con
+poder sobre esas raíces queda fuera del supuesto, aunque opere desde otra
+máquina. No se supone independencia estadística entre los observadores.
+
+\subsection{Una acción vista paso a paso}
+
+Fijamos un nodo, una solicitud original y una clave que identifica su efecto.
+El estado inicial es nodo habilitado y acción libre. El control conserva
+dos datos distintos. El nodo está habilitado o excluido. La acción está
+libre, pendiente de guardarse o registrada con recibo. La relación de pasos sigue el esquema de familias inductivas de Lean~\cite{leaninductive}. Cada fila describe
+un paso indivisible del modelo. Lo que la fila no cambia se conserva.
+
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}
+\toprule
+Paso & Condición y cambio de estado \\
+\midrule
+Emitir un aviso & El aviso puede estar en camino. Por sí solo deja intacto el estado del control. \\
+Excluir & El control registra el corte del nodo. Conserva la fase de la acción. \\
+Readmitir & Una aprobación independiente permite pasar de excluido a habilitado. Se presupone la aprobación. Queda por definir cómo exigirla a varias personas. \\
+Autorizar & Con nodo habilitado, acción libre y comprobación favorable, reserva la acción y la deja pendiente. \\
+Guardar & Solo una acción pendiente pasa a registrada. Se guarda su efecto con el recibo, incluso si el nodo ya quedó excluido. \\
+Devolver recibo & Con nodo habilitado, acción registrada y nueva comprobación favorable, entrega el recibo sin crear otro efecto. \\
+Esperar & El estado se conserva. Una respuesta perdida puede representarse por una espera. La vista del cliente queda fuera de estos dos datos. \\
+\bottomrule
+\end{tabularx}
+
+El registro local hace efectivo el corte. El supervisor puede perder el acuse y
+seguir sin saber si ocurrió. El modelo no convierte esa incertidumbre en
+permiso. Suponemos un único control lógico que recupera exclusión y recibos
+antes de volver a autorizar. Varias réplicas y una recuperación parcial
+quedan \pendiente{} de prueba. Sin una cota de comunicación tampoco hay
+un plazo garantizado entre emitir el aviso y registrar el corte.
+
+Una comprobación favorable exige admisión original intacta y vigente,
+cupo, identidad y alcance correctos, permiso vigente y consulta actual a la
+autoridad sin revocación. Se aplica también al reintento. El flujo durable
+puede volver a pedir el trabajo, pero su memoria no satisface estos requisitos.
+
+\subsection{Tiempo y declaraciones}
+
+El control básico usa esa comprobación. El oráculo externo añade una
+declaración favorable vigente. Con tres observadores se exigen dos
+declaraciones favorables vigentes de fuentes distintas y ningún veto
+recibido. La sospecha solo almacenada en una fuente incomunicada no es
+todavía un veto observado. La transición de exclusión representa su registro
+en el control. El transporte y la vinculación entre ambos pasos quedan
+\pendiente{} de formalización.
+
+Para cada decisión usamos un reloj de confianza en milisegundos. El inicio
+del permiso se incluye y su vencimiento se excluye. Una declaración cuenta
+si su antigüedad efectiva, incluida la demora de transporte, es al menos
+cero y menor que 2\,000 milisegundos. Es un parámetro del modelo provisional.
+Volver a pedir el mismo permiso conserva su vencimiento. La renovación por
+la autoridad se estudia como otro dato de entrada. Falta justificar la
+medición de edad entre relojes reales y su evolución entre intentos.
+

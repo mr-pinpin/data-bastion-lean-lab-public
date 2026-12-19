@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="132" viewBox="0 0 474 132" role="img" aria-labelledby="title desc">
+<title id="title">Volver a comprobar la misma acción</title>
+<desc id="desc">Vuelve la autoridad. Si sigue admitida y se cumplen los demás requisitos, la acción puede registrarse por primera vez o devolver el recibo previo.</desc>
+<rect x="0.0" y="38" width="138.0" height="56" rx="7" fill="#163653"/>
+<text x="69.0" y="63" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Vuelve la</text>
+<text x="69.0" y="83" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ffffff">autoridad</text>
+<path d="M140.0 66 H151.0 V33 H164.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<path d="M140.0 66 H151.0 V99 H164.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<rect x="168.0" y="5" width="138.0" height="56" rx="7" fill="#eef3f9"/>
+<text x="237.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#385674">Libre</text>
+<text x="237.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#385674">se autoriza</text>
+<rect x="168.0" y="71" width="138.0" height="56" rx="7" fill="#eef3f9"/>
+<text x="237.0" y="96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#385674">Registrada</text>
+<text x="237.0" y="116" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#385674">se comprueba</text>
+<path d="M308.0 33 H319.0 V33 H332.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<path d="M308.0 99 H319.0 V99 H332.0 m-5 -5 l5 5 -5 5" stroke="#355974" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<rect x="336.0" y="5" width="138.0" height="56" rx="7" fill="#e1f5ee"/>
+<text x="405.0" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#07574c">Se guarda</text>
+<text x="405.0" y="50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#07574c">por primera vez</text>
+<rect x="336.0" y="71" width="138.0" height="56" rx="7" fill="#e1f5ee"/>
+<text x="405.0" y="96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#07574c">Se devuelve</text>
+<text x="405.0" y="116" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#07574c">el recibo previo</text>
+</svg>

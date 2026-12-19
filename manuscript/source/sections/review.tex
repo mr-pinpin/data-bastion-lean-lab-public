@@ -1,0 +1,129 @@
+\section{Revisión crítica}
+
+\textbf{La decisión central es qué promete el supervisor al confirmar el
+aislamiento.} Proponemos reservar dos mensajes distintos. «Se bloquearon las
+nuevas autorizaciones» permite que termine una operación anterior.
+«Se resolvieron las operaciones pendientes» exige además saber cuáles se
+guardaron y cuáles ya no pueden guardarse. Queda abierta la decisión de
+exigir el segundo mensaje para dar por terminado el aislamiento.
+
+\subsection{¿Desde cuándo vale el corte?}
+
+El título del ejemplo~\ref{debe:anunciada} admite una lectura más fuerte
+que su texto. La historia de la escritura pendiente en la
+sección~\ref{sec:trazas} permite guardar incluso después del registro del
+corte en el control. Limitar el riesgo al tiempo de viaje del aviso, como
+podría sugerir el ejemplo~\ref{gris:curso}, dejaría fuera ese caso.
+La formulación que respalda \texttt{Cut.holds} es «desde el registro y hasta
+la readmisión, el nodo no obtiene otra autorización ni recupera un recibo».
+\texttt{Cut.witness} muestra por qué la reserva anterior importa.
+
+Si el control registra el corte y se pierde el acuse, el supervisor oye el
+mismo silencio que si el aviso nunca hubiera llegado. En ambas historias
+debería informar «sin confirmar». En la primera el corte ya rige.
+Si hay varias copias capaces de autorizar, ¿qué constancia cubre también a
+la incomunicada? Esa garantía para varias copias queda \pendiente.
+
+Discrepamos con dar por inevitable que una garantía más fuerte detenga al
+trabajador sano del ejemplo~\ref{debe:sano}. Una alternativa es esperar
+solo las operaciones del nodo excluido. Otra es condicionar cada escritura
+a que la exclusión no haya cambiado, comprobándolo en el mismo paso que
+guarda. Si una operación queda sin resolver, ¿puede el segundo mensaje no
+llegar nunca? El progreso de ambas alternativas y su costo quedan \pendiente.
+
+\subsection{¿Qué cambia cuando falta una respuesta?}
+
+En el ejemplo~\ref{nunca:afloja} hay dos comparaciones posibles. Fijemos un
+pedido que el control básico permitiría, sin exclusión registrada. Dos
+observadores responden a favor. El tercero conoce una sospecha.
+
+\begin{itemize}
+\item Si el control recibe también la sospecha antes de decidir, rechaza.
+\item Si el tercero calla y las otras dos respuestas siguen vigentes,
+el control con tres observadores admite el pedido.
+\end{itemize}
+
+En ambos casos se respeta el límite del control básico de
+\texttt{Oracle.ceiling}. En cambio, el silencio sí cambia la decisión
+respecto del caso con las tres respuestas. La fila de respaldo necesita
+decir qué comparación exige. Si se exige resistir la pérdida de ese aviso,
+una alternativa es exigir las tres respuestas y aceptar que una sola
+ausencia frene el trabajo. Otra es exigir constancia del veto en el propio
+control. La elección y la garantía de entrega quedan \pendiente.
+
+\contexto{El ensayo con dos destinatarios del ejemplo~\ref{gris:veto}
+ilustra un orden de mensajes.} Como advierte la sección de trabajo
+relacionado, dos declaraciones favorables pueden seguir vigentes aunque
+se hayan emitido antes de la sospecha. Para invocar la intersección entre
+dos grupos de observadores falta ordenar las respuestas frente al aviso
+y vincularlas al mismo nodo y admisión. La novedad de esta composición
+queda \pendiente. Las trazas de silencio y de falso favorable ilustran
+decisiones posibles, sin medir disponibilidad ni detectar intención.
+
+\subsection{¿Qué plazo se puede prometer?}
+
+El ejemplo~\ref{debe:plazo} necesita fijar el origen del plazo. Si nadie
+detecta la pérdida y siguen llegando informes favorables, la última
+declaración cambia. Si además se renuevan los permisos, el vencimiento
+original ya no acota las nuevas autorizaciones. Una renovación aislada
+como la del ejemplo~\ref{gris:renueva} todavía tiene su propio vencimiento.
+El ejemplo~\ref{debe:silencio} también requiere que al regresar los informes
+sigan vigentes las demás condiciones.
+
+Un reloj que se detiene nunca retrocede. Para traducir un vencimiento local
+a segundos reales hace falta acotar cuánto puede atrasarse y cómo se
+contabiliza el tránsito de un informe. En el límite exacto de cinco
+segundos, \texttt{Worker.cached\_safe\_only} admite la igualdad en su
+conclusión. La regla «menos de cinco» es más exigente. La cota física,
+la elección del límite y la clasificación de lecturas seguras del
+ejemplo~\ref{gris:lectura} quedan \pendiente.
+
+\subsection{¿Qué debe sobrevivir a una readmisión?}
+
+El título del ejemplo~\ref{nunca:concede} podría prohibir incluso a la
+autoridad emitir un permiso ordinario. Conviene distinguir esa emisión
+de la decisión humana de ampliar derechos. Si llega tarde la aprobación
+de una readmisión anterior, ¿qué impide aplicarla a una segunda exclusión?
+La transición de readmisión presupone la aprobación correspondiente.
+Vincularla al episodio concreto queda \pendiente.
+
+En el ejemplo~\ref{debe:recupera}, supongamos que se guarda un pago y se
+pierde la respuesta. Otro trabajador retoma el encargo. Si el cambio de
+trabajador genera una clave nueva para el pago, podría guardarse un pago
+por clave y pagarse dos veces. Proponemos conservar la identidad del encargo
+y su contenido, aunque cambie el permiso. \texttt{Cut.once} cubre una
+clave. La correspondencia entre un encargo y una única clave queda \pendiente.
+
+El ejemplo~\ref{nunca:presta} depende también de qué significa «admitido».
+El predicado de admisión usado en la prueba aún exige una regla del ejemplo
+sintético. El elemento debe estar entre 1 y 200 y su valor debe ser el
+doble del elemento. Para trasladar la garantía al pago del ejemplo conviene
+separar esa regla del vínculo con la solicitud original. Probar que la
+propiedad se conserva para otras políticas de admisión queda \pendiente.
+
+Hay otra obligación de refinamiento. \texttt{Cut.checked} garantiza que
+existe una comprobación favorable que justifica el paso. El evento
+abstracto no lleva la identidad del intento concreto. Para excluir que se
+use la respuesta de otro intento habría que relacionar cada autorización
+real con su propia consulta, decisión y contenido. Esa relación queda
+\pendiente. Una simulación de pasos que solo conserve el estado final
+también podría ocultar una respuesta indebida al cliente.
+
+\subsection{¿Cuándo puede darse por resuelto el encargo?}
+
+Las dos historias del ejemplo~\ref{gris:rechazo} se distinguen si el
+supervisor consulta un registro fiel y completo. Falta una tercera.
+Una escritura autorizada puede seguir pendiente cuando el supervisor
+consulta y no encuentra recibo. «Todavía no figura» no justifica «nunca
+se guardará». El ejemplo~\ref{debe:recibo} requiere distinguir ese caso
+de un rechazo definitivo. Si tampoco queda un testigo fiel, se aplica
+el límite de la traza de pérdida total.
+
+Si se consume el último intento justo antes de volver la autoridad,
+el servicio puede quedar estable sin que haya otro intento habilitado.
+Dar turno a toda acción habilitada no resuelve ese caso. La traza de
+recuperación deja abierta también la suerte de una reserva interrumpida.
+¿Debe otra parte autorizada reconciliar el encargo cuando se agota el
+cupo? La resolución de la reserva y la entrega de una respuesta concluyente
+quedan \pendiente. Las pruebas de unicidad y de un camino posible hasta el
+recibo no bastan para prometer la terminación del ejemplo~\ref{debe:normal}.

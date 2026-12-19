@@ -1,0 +1,61 @@
+\section{Qué entendimos que quieren}
+
+\subsection{El problema}
+
+Una aplicación entrega trabajo sensible a \emph{trabajadores}: procesos que corren en máquinas
+(\emph{nodos}) de un clúster. Una acción es \emph{sensible} cuando deja un efecto que importa, como
+escribir un dato o mover un saldo. Los trabajadores pueden quedar en manos de otro. Puede pasarle a
+uno, a un nodo entero con su administrador, o a todos a la vez.
+
+La pregunta es qué sigue valiendo en ese caso. Lo que entendimos como respuesta buscada: nada de lo que
+un trabajador tiene, dice o recuerda puede decidir. Lo que deba valer tiene que imponerlo una parte que
+los trabajadores no alcanzan.
+
+\subsection{Las partes}
+
+\begin{description}
+\item[Control de datos.] El único camino hacia los datos. Revisa cada acción, completa, cada vez.
+\item[Autoridad.] Emite \emph{permisos}: autorizaciones cortas, con vencimiento, para un trabajador,
+un trabajo y un alcance. Registra las exclusiones.
+\item[Supervisor.] Personas, o un sistema de confianza que actúa por ellas. Puede excluir a un
+trabajador o a un nodo. Solo las personas readmiten.
+\item[Flujo durable.] Un motor que recuerda en qué paso iba un trabajo y lo retoma después de una
+caída. Lleva el trabajo y nunca es autoridad.
+\item[Oráculo y observadores.] Partes fuera de los trabajadores que declaran si todo está en orden.
+Son una alternativa en estudio y no forman parte del diseño de base.
+\end{description}
+
+\subsection{Lo que entendimos que se pide}
+
+\begin{enumerate}
+\item \textbf{Especificar antes de construir.} Un modelo de estados y transiciones con sus supuestos,
+aprobado por ustedes, del que después salgan las obligaciones para el código, las pruebas y las
+mediciones. No al revés.
+\item \textbf{Contención, no detección.} Que un trabajador esté comprometido es un supuesto. El diseño
+no promete darse cuenta. Promete qué pasa una vez que alguien de confianza lo dice, y qué pasa si
+nadie lo dice.
+\item \textbf{Una señal no es un permiso.} Un certificado dice quién llama. Un latido, un voto de
+pares o un informe de un observador pueden llevar a restringir. Ninguno autoriza nada.
+\item \textbf{Restringir es fácil, aflojar es difícil.} Una sola fuente de confianza basta para
+excluir. Readmitir, admitir un nodo nuevo o cambiar la política necesita a las personas, y más de una.
+Ningún trabajador cuenta para ninguna de las dos cosas.
+\item \textbf{Sin respuesta, se rechaza.} Si el control no puede consultar a quien debe, la acción
+sensible no pasa.
+\item \textbf{La durabilidad no da autoridad.} Un trabajo retomado se revisa como uno nuevo. Solo
+continúa si fue admitido, no cambió y sigue autorizado, y deja su efecto una sola vez.
+\item \textbf{Seguridad y progreso por separado.} Una cosa es que nunca ocurra lo prohibido. Otra es
+que el trabajo legítimo termine. Se enuncian y se prueban aparte, porque la segunda necesita supuestos
+que la primera no.
+\item \textbf{Alternativas sin ganador anticipado.} Antes de dar prioridad a una variante se escribe
+la observación que la descartaría.
+\item \textbf{Límites dichos en voz alta.} Qué no se puede garantizar si cae también la parte que
+decide. Dónde corrió cada medición. Qué es prueba sobre un modelo y qué es comportamiento observado.
+\item \textbf{Solo defensa.} Identidades, datos y avisos inventados. Criptografía y bibliotecas
+establecidas, tomadas como supuestos. Sin buscar fallas ni romper nada.
+\end{enumerate}
+
+\subsection{Lo que no estamos seguros de haber entendido}
+
+Las dudas que cambian el modelo están al principio, en la sección~\ref{sec:decisiones}. Las demás
+son de forma: para quién es el documento final, y cuánto detalle formal va en el cuerpo y cuánto en
+apéndices.

@@ -1,0 +1,143 @@
+\section{Lo que debe ocurrir y lo que nunca debe ocurrir}
+
+Cada ejemplo es una situación concreta con un resultado esperado. Sirven para discutir el diseño sin
+fórmulas, y son la lista contra la que el modelo se compara: la sección de respaldo dice, para cada
+uno, qué teorema lo cubre o que sigue \pendiente. Los nombres de trabajadores (A, B) y de trabajos son
+inventados.
+
+\subsection{Debe ocurrir}
+
+\debe{normal}{El trabajo legítimo termina cuando nada anda mal}
+Un trabajador con permiso vigente pide una escritura admitida. El control la revisa, la guarda y
+entrega un recibo. Es una propiedad de progreso: necesita que el control y la autoridad respondan.
+
+\debe{anunciada}{Tras registrarse la exclusión, el excluido no obtiene otra autorización}
+El supervisor excluye al nodo de A. Desde que el control de datos registra la exclusión, toda acción
+sensible nueva de A se rechaza, con su permiso anterior o pidiendo uno nuevo, y A tampoco recupera
+recibos. Esto no dice que una escritura autorizada antes no pueda guardarse después: ese caso es el
+ejemplo~\ref{gris:curso}.
+
+\debe{sano}{El sano sigue trabajando}
+Con el nodo de A excluido, B en otro nodo sigue completando su trabajo.
+
+\debe{plazo}{Si nadie avisa, el acceso termina solo en un plazo declarado}
+Nadie se entera de que A está perdido. Su acceso dura como mucho el plazo de su permiso. Si el diseño
+incluye oráculo u observadores, dura como mucho el plazo de la última declaración favorable. El modelo
+declara ese plazo, desde cuándo se cuenta y de qué supuestos depende: que el permiso no se renueve,
+que las declaraciones favorables dejen de llegar y que el reloj que mide no se atrase.
+
+\debe{silencio}{El silencio frena y no condena}
+Si faltan las declaraciones favorables que el diseño exige, las acciones sensibles se rechazan
+mientras falten. Cuando vuelven, y si las demás condiciones siguen vigentes, el trabajo continúa sin
+que nadie readmita nada, porque el silencio no registró ninguna exclusión.
+
+\debe{sinautoridad}{Sin autoridad no hay acciones sensibles}
+El control no puede consultar a la autoridad. Toda acción sensible se rechaza. Una lectura segura
+puede pasar solo con una confirmación recordada dentro de su plazo.
+
+\debe{recupera}{Vuelve la autorización y el trabajo admitido se completa una vez}
+Un trabajo quedó a medias. Un trabajador de reemplazo, con identidad limpia y permiso nuevo, lo retoma.
+Si la admisión sigue vigente y el pedido no cambió, deja su efecto exactamente una vez. Para eso el
+encargo conserva su identidad aunque cambie el trabajador: con una clave nueva podría ejecutarse dos
+veces.
+
+\debe{recibo}{Siempre se puede saber si un efecto ocurrió}
+Cada efecto guardado deja un recibo fuera de los trabajadores. El supervisor puede distinguir «se
+rechazó y no se escribió» de «se escribió y la respuesta se perdió», aunque el flujo durable haya
+visto el mismo rechazo en los dos casos. Hay un tercer caso que también debe poder distinguirse:
+«todavía no figura» no significa «nunca se guardará».
+
+\debe{readmite}{Las personas pueden readmitir}
+Un nodo excluido por error vuelve a trabajar cuando las personas necesarias lo aprueban. Este camino
+no está construido. \pendiente
+
+\subsection{Nunca debe ocurrir}
+
+\nunca{concede}{Alguien sin ese poder concede o readmite}
+Un trabajador, un aviso, un oráculo, un observador o el flujo durable emite un permiso, levanta una
+exclusión o cambia la política. Emitir un permiso ordinario es tarea de la autoridad. Levantar una
+exclusión o cambiar la política es decisión de las personas, y una aprobación vale para la exclusión
+a la que responde y para ninguna otra.
+
+\nunca{posterior}{Un efecto del excluido, pedido después de la confirmación}
+A está excluido y el control lo confirmó. Una escritura que A envía después queda guardada.
+
+\nunca{doble}{Un efecto dos veces}
+Un reintento, una reanudación o una respuesta perdida dejan dos escrituras del mismo pedido.
+
+\nunca{memoria}{Reanudar por la sola memoria del flujo}
+Un trabajo retoma y escribe con un permiso vencido o una admisión retirada, porque el flujo «recordaba»
+que estaba autorizado.
+
+\nunca{favorable}{Un «todo en orden» equivocado amplía el acceso}
+Un oráculo declara que todo está bien cuando no lo está. Eso no puede dejar pasar nada que el permiso y
+la política rechazarían sin oráculo.
+
+\nunca{presta}{Un trabajador en regla presta su buena posición}
+Un trabajador con permiso válido lleva un pedido que nunca fue admitido, que fue alterado o cuya
+admisión se retiró. El pedido no debe dejar efecto.
+
+\nunca{sinrespuesta}{Una acción sensible pasa sin poder consultar}
+La autoridad, o las partes que el diseño exige, no responden, y la acción sensible pasa igual.
+
+\nunca{afloja}{Una caída o una alarma falsa dan más acceso que el control básico}
+Que una parte quede incomunicada o se equivoque puede costar trabajo. No puede dejar pasar nada que el
+permiso y la política rechazarían sin esa parte. Esto no promete que la decisión sea la misma que si
+todos hubieran respondido: un veto que no llega puede cambiar un rechazo por una autorización
+(ejemplo~\ref{gris:veto}).
+
+\nunca{nodo}{Una garantía que depende de que el nodo se vigile a sí mismo}
+Lo que deba sobrevivir a un administrador hostil del nodo vive fuera del nodo: autoridad, secretos,
+registro y la regla de red.
+
+\nunca{exagera}{Un documento dice «probado» de lo que solo se midió}
+Tampoco dice «medido» de lo que solo se diseñó. Vale para este borrador.
+
+\subsection{Zona gris: lo que hoy ocurre y la especificación debe decidir}
+
+Los ensayos y el modelo mostraron comportamientos que no violan los ejemplos anteriores tal como están
+escritos, y que tampoco son obviamente aceptables. Los ensayos son contexto: fueron locales, con datos inventados y
+en algunos casos con el orden de los hechos forzado a propósito, así que muestran que algo es posible y
+no con qué frecuencia. El modelo tiene que tomar posición en cada uno.
+
+\gris{curso}{Una escritura ya autorizada se guarda después del aviso}
+A pidió una escritura y fue autorizada. Antes de que se guarde, el supervisor excluye a A. La escritura
+puede guardarse igual. No ocurre solo mientras el aviso viaja: el modelo admite que se guarde después
+de que el propio control registró la exclusión, porque la autorización era anterior. \contexto{En ensayos locales, parte de las escrituras que esperaban
+respuesta al emitirse el aviso quedó guardada, y con el orden forzado ocurrió en todos los casos
+probados. Ninguna escritura nueva pasó después de la confirmación del control.}
+Posición propuesta: dos mensajes distintos, «se bloquearon las nuevas autorizaciones» y «se resolvieron
+las pendientes», y decidir si el segundo es obligatorio (sección~\ref{sec:decisiones}). Para
+conseguirlo hay dos caminos sin demostrar: esperar las operaciones pendientes del nodo excluido, o
+comprobar la exclusión en el mismo paso que guarda.
+
+\gris{lectura}{Lecturas con confirmación recordada después del aviso}
+El aviso llegó a la autoridad y todavía no al control. Un trabajador del nodo excluido sigue leyendo
+con una confirmación recordada hasta que vence. \contexto{En un ensayo local pasaron lecturas durante
+más de cuatro segundos y ninguna después de cinco.}
+Posición propuesta: plazo declarado para lecturas seguras, y ninguna lectura sensible con memoria.
+
+\gris{veto}{Una sospecha registrada que el control todavía no vio}
+Un observador registra «sospecha». El control solo se entera cuando lo consulta. Hasta entonces deja
+pasar lecturas recordadas. Si justo ese observador queda incomunicado antes de que el control
+consulte, y los otros dos dicen que todo está en orden, las escrituras del nodo señalado pasan.
+\contexto{Ocurrió en ensayos locales. Cuando la misma sospecha se entregó a dos observadores, no pasó
+ninguna.}
+Posición propuesta: un veto cuenta cuando el control lo registró. Antes de eso es un mensaje en
+viaje. Entregarlo a dos observadores no alcanza por sí solo: dos declaraciones favorables pueden
+seguir vigentes aunque se hayan emitido antes de la sospecha, así que falta ordenar las respuestas
+frente al aviso.
+
+\gris{renueva}{Permisos que se renuevan solos}
+El plazo del ejemplo~\ref{debe:plazo} supone permisos que no se renuevan. Si la autoridad los renueva
+mientras cree que el trabajador está en regla, el vencimiento deja de limitar nada. \contexto{En un
+ensayo local con una renovación programada, el diseño sin observadores siguió escribiendo pasado el
+plazo original. Con oráculo u observadores callados, no.}
+Posición propuesta: el modelo trata la renovación como una decisión de la autoridad con sus propias
+condiciones, y el plazo sin aviso se enuncia para cada política de renovación.
+
+\gris{rechazo}{El mismo rechazo para dos historias distintas}
+Tras una respuesta perdida y una exclusión, el flujo durable recibe un rechazo. No puede saber si la
+escritura original se guardó. \contexto{En ensayos locales el supervisor sí pudo distinguirlo por los
+recibos.}
+Posición propuesta: el flujo nunca decide por su cuenta si hubo efecto. Lo decide el recibo.

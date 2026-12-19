@@ -1,0 +1,68 @@
+\section{Del modelo a una escritura concreta}
+\label{sec:refinamiento}
+
+\textbf{¿Cuándo queda autorizada una escritura?}
+Supongamos que la autoridad confirma un permiso y, mientras viaja
+su respuesta, el control de datos registra la exclusión del nodo.
+En la propuesta inicial el control debe rechazar la escritura aunque
+reciba después esa respuesta favorable. Cambiemos el orden. Si el
+control ya había autorizado la escritura al recibir la exclusión,
+puede terminar de guardarla (caso~\ref{gris:curso}). Exigir que tampoco aparezcan efectos pendientes después
+del acuse obligaría a esperar su resolución antes de confirmar el corte,
+o a hacer que la comprobación final y la escritura sean indivisibles
+frente a la exclusión.
+Una nueva consulta seguida de una espera deja abierta la misma pregunta.
+
+\subsection{Qué habría que demostrar}
+
+\textbf{Refinamiento.} La correspondencia con Rust está \pendiente.
+Refinar significa explicar cada ejecución
+del programa mediante una historia permitida por el modelo. Siguiendo
+la idea de Abadi y Lamport~\cite{abadilamport},
+proponemos relacionar los estados por acción lógica y nodo. Al iniciar y
+al recuperar el servicio, los recibos y las exclusiones duraderas deben
+coincidir con el estado abstracto correspondiente. Un reinicio con datos
+previos no equivale a empezar con una historia vacía.
+
+Para cada paso concreto habría que exhibir una secuencia permitida que
+conserve esa relación y el orden de los hechos observables. La secuencia
+puede ser vacía si nada relevante cambia. Copiar bytes en memoria podría
+cumplir esa condición. En cambio, si cada paso interno conserva el estado visible,
+todavía hay que descartar que se repita para siempre sin avanzar.
+Cada efecto debe corresponder a una autorización del mismo intento,
+para el mismo contenido y alcance. Un reintento conserva la identidad
+de la acción y necesita su propia decisión.
+
+\subsection{Dónde buscar esa correspondencia en un programa}
+
+\emph{Apartado omitido en la edición pública porque describe un piloto privado.} Propone tres correspondencias, para el corte, la autorización y el efecto. Las tres siguen \pendiente.
+
+\subsection{Qué se derivaría después de la aprobación}
+
+\textbf{Seguridad.} De cada condición de autorización se obtendrían dos
+trazas que difieran sólo en esa condición. Por ejemplo, con las demás
+condiciones satisfechas, la última respuesta necesaria se evaluaría justo
+antes del vencimiento y en el límite exacto. Se compararían las decisiones
+permitidas y los recibos. También se intercalaría el corte antes y después
+de autorizar, y una interrupción antes de guardar y otra tras guardar sin responder.
+Un segundo efecto de la misma acción refutaría la unicidad
+(caso~\ref{nunca:doble}). Un rechazo
+del reintento por sí solo deja abierta la suerte del primer intento
+(caso~\ref{gris:rechazo}).
+
+\textbf{Progreso.} Habría que demostrar por separado que el trabajo
+legítimo termina si el servicio se estabiliza, los permisos y avisos
+siguen vigentes, queda cupo y tanto los intentos como la base de datos
+reciben tiempo para avanzar.
+Debe precisarse quién vuelve a intentarlo. Un despertar manual introduce
+una condición adicional. Sin ella, esperar indefinidamente podría ser
+compatible con todas las restricciones de seguridad.
+
+\textbf{Medición futura.} Con la misma carga y el mismo reloj por
+comparación, se mediría el tiempo desde el aviso hasta la confirmación
+del corte y, por separado, desde la recuperación de las condiciones hasta
+el primer recibo disponible. Se informarían los trabajos completados sobre
+los ofrecidos, los pendientes al final del plazo y los efectos sin respuesta.
+Las pruebas buscarían contraejemplos y las mediciones cuantificarían
+costos. Ninguna de ellas demostraría el refinamiento. Las pruebas en Lean
+sobre el modelo tampoco verifican Rust ni un despliegue real.

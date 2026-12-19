@@ -1,0 +1,72 @@
+\section{Decisiones para quienes aprueban la especificación}
+\label{sec:decisiones}
+
+Estas ocho decisiones cambian el modelo. Van primero porque el resto del documento depende de ellas.
+En cada una decimos qué opciones vemos, qué está demostrado hoy sobre el modelo y qué proponemos. Donde
+el equipo no está de acuerdo, lo dice.
+
+\subsection{Qué promete «aislamiento confirmado»}
+
+Es la decisión central. Hoy hay dos cosas distintas que se pueden prometer.
+
+\begin{itemize}
+\item \textbf{Se bloquearon las nuevas autorizaciones.} Desde que el control registra la exclusión y
+hasta una readmisión, el nodo no obtiene otra autorización ni recupera un recibo. Esto está demostrado
+sobre el modelo. Admite que una escritura autorizada antes se guarde después, incluso después de que
+el control registró el corte (ejemplo~\ref{gris:curso}).
+\item \textbf{Se resolvieron las operaciones pendientes.} Además se sabe cuáles se guardaron y cuáles
+ya no pueden guardarse. Hay dos caminos: esperar las operaciones pendientes del nodo excluido, o
+volver a comprobar la exclusión en el mismo paso que guarda. Ninguno está demostrado, y no sabemos
+cuánto costaría al trabajo sano ni si esa confirmación llega siempre.
+\end{itemize}
+
+\textbf{Proponemos} dos mensajes distintos con esos dos nombres, y no llamar «aislado» a un nodo con
+solo el primero. \textbf{Les pedimos} decidir si el segundo es obligatorio.
+
+\subsection{Cuánto puede durar el acceso si nadie avisa}
+
+El plazo es el del permiso, o el de la última declaración favorable si hay oráculo. Tres cosas lo
+dejan sin efecto: que los permisos se renueven solos, que sigan llegando declaraciones favorables
+porque nadie detectó la pérdida, y que el reloj que mide el plazo se atrase. \textbf{Les pedimos} un
+plazo máximo aceptable y decidir si los permisos pueden renovarse sin intervención. Con esa respuesta
+el modelo enuncia el plazo para cada política. Traducirlo a segundos reales exige además un supuesto
+sobre los relojes que hoy no tenemos justificado.
+
+\subsection{Qué pasa si se pierde un veto}
+
+Con varios observadores, una sospecha que conoce uno solo puede no llegar al control. Si los otros
+dos responden a favor, el pedido pasa (ejemplo~\ref{gris:veto}). Nunca pasa más de lo que pasaría sin
+observadores, y eso está demostrado. Pero la decisión cambia respecto de haber oído a los tres.
+Opciones: exigir las tres respuestas, y entonces una sola ausencia frena el trabajo; exigir que el
+veto quede registrado en el propio control antes de darlo por emitido; o aceptar el caso y
+declararlo. \textbf{No tenemos propuesta única.}
+
+\subsection{Contra quién}
+
+El modelo supone fieles al control de datos y a la autoridad. \textbf{Les pedimos} decidir si debe
+cubrir una autoridad que se equivoca o cae en otras manos, y al administrador del clúster. Cada «sí»
+agrega una parte que vigila a otra y un caso de pérdida más.
+
+\subsection{Qué lecturas toleran memoria}
+
+Una lectura segura puede pasar con una confirmación recordada, hoy hasta cinco segundos.
+\textbf{Les pedimos} decir qué lecturas no deberían tener esa ventana, y si el límite es estricto.
+
+\subsection{Quién readmite}
+
+Cuántas personas, con qué constancia, y si entra en este modelo o queda para una fase posterior junto
+con la recuperación fuera de línea. Hay un riesgo concreto que el modelo debe cerrar: una aprobación
+que llega tarde no debe servir para una exclusión posterior.
+
+\subsection{Qué identifica a un encargo}
+
+La garantía de un solo efecto vale para una misma clave. Si al cambiar de trabajador el encargo recibe
+una clave nueva, puede ejecutarse dos veces. \textbf{Proponemos} que la identidad del encargo y su
+contenido se conserven aunque cambien el trabajador y el permiso, y que eso sea una obligación de
+quien adopta el sistema.
+
+\subsection{Hasta dónde llega el modelo y qué cuenta como aporte}
+
+¿Solo los efectos sobre datos, o también el cierre de conexiones de red y varias copias del control?
+¿Buscan algo nuevo, o alcanza con una especificación verificada de ideas conocidas bien combinadas?
+La revisión de bibliografía todavía no permite afirmar novedad.
