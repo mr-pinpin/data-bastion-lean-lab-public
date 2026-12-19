@@ -14,7 +14,7 @@ for token, declaration in (
 ):
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
-        for item in ("examples", "experiments", "scripts"):
+        for item in ("examples", "experiments", "scripts", "proofs"):
             shutil.copytree(root / item, work / item)
         for item in ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "inventory.json"):
             shutil.copyfile(root / item, work / item)

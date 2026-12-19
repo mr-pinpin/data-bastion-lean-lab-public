@@ -29,7 +29,12 @@ def check():
             "Unexpected Lean toolchain")
     sources = {p.as_posix() for p in Path(".").rglob("*.lean")
                if p.parts[0] not in {".git", ".lake", "artifacts"}}
-    require(sources == set(MODULES), "Review any change to the set of Lean sources")
+    # These eight files have their own CI job. Keep the full source list closed.
+    manuscript = {f"proofs/{name}.lean" for name in (
+        "AuthorityIsolated", "Claims", "Cut", "DomainLoss", "Oracle",
+        "Provenance", "Renewal", "Worker",
+    )}
+    require(sources == set(MODULES) | manuscript, "Review any change to the set of Lean sources")
     declarations = []
     for file, module in MODULES.items():
         source = Path(file).read_text(encoding="utf-8")

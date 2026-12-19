@@ -9,17 +9,23 @@ are produced by different means and are kept in different places.
 | Who produces it | The checker script, run by CI from a clean checkout | A person, or a language model when someone asks |
 | Can it be wrong | Only if Lean or the checker is wrong, or the statement does not mean what we think | Yes, in the ordinary way |
 | Same input, same output | Yes | No |
-| Where it lives | `inventory.json` and the generated `artifacts/inventory.json` during a successful run | `manuscript/`, written by hand. Model-written explanations only under `manuscript/explanations/`, each with its label |
+| Where it lives | The Actions log for both jobs and the matching inventories for the two examples | `manuscript/`, written by hand. Model-written explanations only under `manuscript/explanations/`, each with its label |
 | What it may change | The status of a result | Nothing |
 
 ## What the verdict path may use
 
-The public workflow runs the pinned Lean toolchain, Lake and
+The `check` job runs the pinned Lean toolchain, Lake and
 `sh scripts/check-lean.sh`. A successful run produces a local inventory in
 `artifacts/inventory.json` and prints the axiom dependencies. CI compares
 that inventory with the version in Git and tests three rejected changes.
 The Actions log records the outcome. The published manuscript has its own
 editorial process. Its PDF and HTML are outside this check.
+
+In a separate checkout, the `manuscript` job compares the manuscript rows
+with the map and the names in `proofs/Claims.lean`. It runs `sh proofs/check.sh`
+and requires an axiom-free result by name for all 28 cited theorems.
+The 26 other theorems compile without a separate axiom requirement.
+This job does not write an inventory or decide whether the prose is accurate.
 
 The inventory author supplies the prose in each inventory entry. Lean checks the type
 of the theorem. An independent reviewer must check the prose.

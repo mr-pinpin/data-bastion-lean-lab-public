@@ -1,4 +1,4 @@
-name: Comprobación de los dos ejemplos de Lean
+name: Lean · ejemplos y manuscrito
 on:
   push:
     branches: [main]
@@ -35,3 +35,29 @@ jobs:
           sh scripts/check-lean.sh
           cmp inventory.json artifacts/inventory.json
           python3 scripts/check-refusals.py
+
+  manuscript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar que la copia esté limpia
+        run: |
+          test -z "$(git status --porcelain --ignored)"
+      - name: Preparar Lean
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cotejar la tabla del manuscrito y los nombres en Lean
+        run: python3 scripts/check-map.py
+      - name: Comprobar los 28 teoremas y sus axiomas
+        run: |
+          cmp lean-toolchain proofs/lean-toolchain
+          elan toolchain install "$(cat lean-toolchain)"
+          sh proofs/check.sh

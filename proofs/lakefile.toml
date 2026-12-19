@@ -1,0 +1,7 @@
+name = "proofs"
+version = "0.1.0"
+defaultTargets = ["Worker"]
+
+[[lean_lib]]
+name = "Worker"
+moreLeanArgs = ["-DwarningAsError=true"]

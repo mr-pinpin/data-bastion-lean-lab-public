@@ -8,9 +8,28 @@ El borrador plantea ocho decisiones de diseño. Las seis historias de fallo perm
 
 Las [nueve declaraciones](manuscript/source/attestations/) identifican la contribución, la versión leída y las reservas de cada agente. Son declaraciones de autoría y revisión sin firma criptográfica. No certifican el conjunto de las afirmaciones.
 
-## Dos ejemplos reproducibles en Lean 4
+## De una afirmación a su prueba
 
-**La integración continua (CI) comprueba dos ejemplos independientes.** Los 28 teoremas citados en el manuscrito pertenecen a un modelo más amplio. Este repositorio no contiene sus pruebas ni las ejecuta en CI.
+El [mapa del manuscrito v1.1](proofs/README.md) enlaza cada fila con los
+teoremas que cita y sus supuestos. Por ejemplo, `Cut.holds` impide nuevas
+autorizaciones tras el corte hasta la readmisión. `Cut.late` explica por qué
+todavía puede guardarse una escritura autorizada antes del corte.
+
+La [integración continua (CI)](.github/workflows/formal.yml) tiene dos trabajos.
+Para saber qué pasó en una revisión, consultá la ejecución de ese mismo commit.
+
+| Trabajo | Alcance |
+|---|---|
+| `manuscript` | Compara las 26 filas de la tabla con el mapa, incluidos los siete casos sin teorema. Compila siete módulos y exige que cada uno de los [28 teoremas citados](proofs/Claims.lean) esté libre de axiomas. Los otros 26 teoremas se compilan sin ese control individual. |
+| `check` | Comprueba los dos ejemplos independientes de abajo, el inventario, tres casos de rechazo y algunos patrones de las guías. |
+
+La correspondencia entre las frases y las pruebas requiere lectura independiente.
+La CI no evalúa el significado de las frases, el PDF, el HTML ni la bibliografía.
+La v1.2 y los cinco modelos posteriores requieren revisión y consentimiento propios.
+Quedan fuera el código de producto, el historial de trabajo y las conversaciones.
+El [inventario de publicación](wiki/inventario.md) describe esta entrega y cómo verificar su ejecución.
+
+## Dos ejemplos reproducibles en Lean 4
 
 | Pregunta | Qué se comprueba | Qué se supone |
 |---|---|---|
@@ -29,9 +48,11 @@ elan toolchain install "$(cat lean-toolchain)"
 sh scripts/check-lean.sh
 cmp inventory.json artifacts/inventory.json
 python3 scripts/check-refusals.py
+python3 scripts/check-map.py
+sh proofs/check.sh
 ```
 
-El archivo [lean-toolchain](lean-toolchain) fija Lean 4.24.0. Lake construye ambos módulos en un directorio temporal. Lean comprueba que cada teorema tiene el tipo indicado en el [inventario](inventory.json). El control exige una lista de axiomas vacía. Las tres pruebas negativas añaden por separado `sorry`, `admit` y una declaración axiomática en copias descartables y comprueban que sean rechazadas.
+El archivo [lean-toolchain](lean-toolchain) fija Lean 4.24.0. En el trabajo `check`, Lake construye ambos ejemplos en un directorio temporal. Lean comprueba que cada teorema tiene el tipo indicado en el [inventario](inventory.json). El control exige una lista de axiomas vacía. Las tres pruebas negativas añaden por separado `sorry`, `admit` y una declaración axiomática en copias descartables y comprueban que sean rechazadas.
 
 [El flujo de GitHub Actions](.github/workflows/formal.yml) ejecuta la comprobación al actualizar la rama principal o al solicitarla manualmente. Consultá [la ejecución de la revisión que estás leyendo](https://github.com/mr-pinpin/data-bastion-lean-lab-public/actions/workflows/formal.yml). La etiqueta de estado del inventario debe contrastarse con esa ejecución. El flujo también comprueba la estructura de las guías y la configuración de traducción. Ningún modelo de lenguaje interviene en la verificación.
 

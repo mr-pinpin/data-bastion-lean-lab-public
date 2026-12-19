@@ -25,9 +25,12 @@ may say that it does.
   Lean's kernel accepted it in CI from a clean checkout, with no `sorry`, no
   `admit` and no axiom at all: the checker requires "does not depend on any
   axioms" for every row of `inventory.json`. Nothing else earns that word.
-  CI checks the examples in this repository and nothing else: a theorem
-  cited in a manuscript and not listed in `inventory.json` was not checked
-  here. See `docs/kernel-and-translation.md`.
+  The inventory, its status table below and the inventory procedures in
+  the skills apply to the two examples. For the manuscript, the separate
+  `manuscript` job checks the names in `proofs/Claims.lean` against the
+  table and requires the same axiom-free result for all 28 names. Keep the
+  two records separate. Review meaning independently in both cases.
+  See `docs/kernel-and-translation.md`.
 - **No language model in the verdict path.** CI calls no model and needs no
   key. Explanations written by a model are optional, switched off by default
   (`config/translation.json`), labelled as such, and can never change a
@@ -77,6 +80,7 @@ in CI" are different, and a report says which.
   Run `sh scripts/check-lean.sh` to generate `artifacts/inventory.json`.
   Do not edit or commit generated inventories. The CI report here consists
   of that inventory during the run and the check results in the Actions log.
+  For the manuscript run `python3 scripts/check-map.py` and `sh proofs/check.sh`.
 - Every report says three things plainly: what actually passed, whether CI
   ran or is only configured, and what is missing.
 - Build Lean with Lake at the pinned toolchain. Do not commit `.lake/`.
