@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "output_dir": "manuscript/explanations",
+  "label": "Explanation written by a language model. Not checked by Lean. The status of this result is in the kernel report.",
+  "approved_services": [],
+  "note": "Off by default. CI never reads this file to produce a verdict or the report. Turning it on needs a reviewed commit and an approved route; none exists today."
+}

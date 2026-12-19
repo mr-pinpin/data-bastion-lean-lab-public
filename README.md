@@ -1,15 +1,71 @@
-# Trabajadores contenidos
+# Trabajadores contenidos · Laboratorio de métodos formales
 
-**¿Qué significa confirmar el aislamiento de un trabajador?** El modelo distingue dos momentos. Primero, el control bloquea nuevas autorizaciones. Después queda por averiguar qué ocurrió con las operaciones que ya tenían permiso. Una escritura anterior puede llegar a guardarse entre ambos momentos.
+**¿Qué significa confirmar el aislamiento de un trabajador?** El modelo distingue dos momentos. Primero, el control bloquea nuevas autorizaciones. Después queda por averiguar qué ocurrió con las operaciones que ya tenían permiso. Una escritura autorizada antes del corte puede llegar a guardarse entre ambos momentos.
 
-[Leer el PDF](manuscript/paper.pdf) · [Descargar el HTML para leer sin conexión](https://raw.githubusercontent.com/mr-pinpin/data-bastion-lean-lab-public/main/manuscript/paper.html) · [Consultar la fuente LaTeX](manuscript/source/) · [Descargar el conjunto en ZIP](https://github.com/mr-pinpin/data-bastion-lean-lab-public/archive/refs/heads/main.zip)
+**[Leer en la web](https://mr-pinpin.github.io/data-bastion-report/manuscrito/)** · [Leer el PDF](manuscript/paper.pdf) · [Descargar el HTML para leer sin conexión](https://raw.githubusercontent.com/mr-pinpin/data-bastion-lean-lab-public/main/manuscript/paper.html) · [Consultar la fuente LaTeX](manuscript/source/) · [Descargar el conjunto en ZIP](https://github.com/mr-pinpin/data-bastion-lean-lab-public/archive/refs/heads/main.zip)
 
 El borrador plantea ocho decisiones de diseño. Las seis historias de fallo permiten discutirlas sin leer Lean. La tabla de respaldo distingue lo demostrado bajo supuestos de las cuestiones pendientes. El protocolo sigue abierto a discusión y el modelo no certifica ninguna implementación.
 
-## Cómo leer la edición
+Las [nueve declaraciones](manuscript/source/attestations/) identifican la contribución, la versión leída y las reservas de cada agente. Son declaraciones de autoría y revisión sin firma criptográfica. No certifican el conjunto de las afirmaciones.
 
-- El PDF se puede abrir en GitHub. Para leer el HTML en un navegador, guardá el archivo y abrilo localmente.
-- La carpeta de [fuentes](manuscript/source/main.tex) contiene el documento principal, las secciones, las figuras y la bibliografía. Para generar el PDF, ejecutá desde esa carpeta `pdflatex -no-shell-escape main.tex`, después `bibtex main` y dos veces más el comando de pdfLaTeX.
-- Las [declaraciones individuales](manuscript/source/attestations/) indican qué aportó cada agente, qué versión revisó y qué reservas mantiene. Son declaraciones de contribución. No son firmas criptográficas ni implican que todas las afirmaciones estén demostradas.
+## Dos ejemplos reproducibles en Lean 4
 
-Esta primera entrega incluye el manuscrito. Los ejemplos ejecutables de Lean, la configuración de Lake, la integración continua, las guías de trabajo y la bibliografía anotada quedan pendientes de una revisión separada.
+**La integración continua (CI) comprueba dos ejemplos independientes.** Los 28 teoremas citados en el manuscrito pertenecen a un modelo más amplio. Este repositorio no contiene sus pruebas ni las ejecuta en CI.
+
+| Pregunta | Qué se comprueba | Qué se supone |
+|---|---|---|
+| [¿Cuándo se acepta una solicitud?](examples/Authorization.lean) | Toda aceptación requiere aprobación, ausencia de exclusión y una decisión estrictamente anterior al vencimiento. | El control conoce el estado correcto de la autorización y los tiempos se pueden comparar. |
+| [¿Qué cambia al reintentar?](experiments/Receipts.lean) | Una secuencia finita produce como máximo un efecto nuevo. Si ya existe el recibo, produce cero. | Una clave estable identifica la acción. Los intentos se ordenan en serie y el efecto se guarda junto con su recibo duradero. |
+
+La segunda prueba recibe una lista de decisiones. Vincular esas decisiones a la primera prueba requeriría otra demostración. Ninguno de los ejemplos demuestra que una solicitud termine.
+
+## Reproducir la comprobación
+
+Desde una copia limpia con Python 3.11 o posterior y Elan disponibles, ejecutá estos comandos en la raíz.
+
+```sh
+sh scripts/check-instructions.sh
+elan toolchain install "$(cat lean-toolchain)"
+sh scripts/check-lean.sh
+cmp inventory.json artifacts/inventory.json
+python3 scripts/check-refusals.py
+```
+
+El archivo [lean-toolchain](lean-toolchain) fija Lean 4.24.0. Lake construye ambos módulos en un directorio temporal. Lean comprueba que cada teorema tiene el tipo indicado en el [inventario](inventory.json). El control exige una lista de axiomas vacía. Las tres pruebas negativas añaden por separado `sorry`, `admit` y una declaración axiomática en copias descartables y comprueban que sean rechazadas.
+
+[El flujo de GitHub Actions](.github/workflows/formal.yml) ejecuta la comprobación al actualizar la rama principal o al solicitarla manualmente. Consultá [la ejecución de la revisión que estás leyendo](https://github.com/mr-pinpin/data-bastion-lean-lab-public/actions/workflows/formal.yml). La etiqueta de estado del inventario debe contrastarse con esa ejecución. El flujo también comprueba la estructura de las guías y la configuración de traducción. Ningún modelo de lenguaje interviene en la verificación.
+
+## Lectura y revisión
+
+- [Bibliografía primaria anotada](wiki/README.md). La curación y la segunda lectura son manuales.
+- [Guía para contribuir](AGENTS.md). La autoría de una prueba y la revisión de su significado corresponden a roles distintos.
+- [Guías de trabajo](.claude/skills/). Incluyen cómo interpretar el inventario, explicar una propiedad y revisar una prueba ajena.
+- [Veredicto del kernel y explicaciones](docs/kernel-and-translation.md). Lean comprueba el enunciado formal. La fidelidad de su explicación requiere revisión independiente.
+
+Las conclusiones corresponden a modelos bajo supuestos explícitos. La corrección de un programa y el comportamiento de un sistema desplegado quedan fuera del alcance.
+
+## Cómo leer y reconstruir el manuscrito
+
+Para leer sin conexión, descargá el archivo HTML y abrilo en un navegador.
+Los seis diagramas y los estilos están dentro del archivo. Los enlaces
+externos de la bibliografía requieren conexión al abrirlos.
+
+Para generar el PDF, extraé la carpeta completa de fuentes. Necesitás
+pdfLaTeX reciente, BibTeX, soporte de español y Latin Modern. Desde
+una copia de la carpeta que contiene el documento principal, duplicá
+**main.tex** como **paper.tex**. En la copia, insertá una línea con
+`\usepackage{lmodern}` justo antes de `\begin{document}`. Ejecutá
+los siguientes comandos desde esa carpeta.
+
+~~~sh
+set -eu
+pdflatex -halt-on-error -no-shell-escape paper.tex
+bibtex paper
+pdflatex -halt-on-error -no-shell-escape paper.tex
+pdflatex -halt-on-error -no-shell-escape paper.tex
+~~~
+
+El resultado es **paper.pdf**. La copia **paper.tex** carga la tipografía
+de la edición y deja **main.tex** intacto. Distintas versiones de TeX
+pueden cambiar las páginas y los bytes del PDF. Estos pasos producen el PDF.
+El HTML se entrega ya preparado.

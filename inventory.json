@@ -1,0 +1,25 @@
+{
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "proofs": [
+    {
+      "name": "Authorization.authorizedOnly",
+      "file": "examples/Authorization.lean",
+      "statement": "∀ r : Authorization.Request, Authorization.accepts r = true → r.approved = true ∧ r.excluded = false ∧ r.now < r.expiry",
+      "guarantee": "Cada aceptación requiere aprobación, ausencia de exclusión y una decisión anterior al vencimiento. La declaración del solicitante no basta para otorgar permiso.",
+      "assumptions": "El control dispone de la aprobación y la exclusión correctas para la acción consultada. El reloj y el vencimiento usan la misma unidad.",
+      "status": "checked",
+      "axioms": [],
+      "limits": "Una sola decisión. No se demuestra que las señales lleguen a tiempo, que el reloj sea correcto ni que el trabajo termine."
+    },
+    {
+      "name": "Receipts.atMostOnce",
+      "file": "experiments/Receipts.lean",
+      "statement": "∀ (attempts : List Bool) (recorded : Bool), Receipts.effects recorded attempts ≤ (if recorded then 0 else 1)",
+      "guarantee": "En una secuencia finita de intentos para la misma acción se guarda a lo sumo un efecto. Si ya existe el recibo, ningún intento agrega un efecto.",
+      "assumptions": "La clave permanece estable. Los intentos se ordenan en serie. El efecto y su recibo se registran juntos y el recibo se conserva.",
+      "status": "checked",
+      "axioms": [],
+      "limits": "No prueba que la operación termine, que el solicitante reciba la respuesta ni que un almacén real garantice la atomicidad."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+name = "leanlab"
+version = "0.1.0"
+defaultTargets = ["Authorization", "Receipts"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Authorization"
+srcDir = "examples"
+
+[[lean_lib]]
+name = "Receipts"
+srcDir = "experiments"
